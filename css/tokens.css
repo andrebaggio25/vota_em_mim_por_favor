@@ -1,0 +1,9 @@
+:root {
+    --bg-color: #e8e8e8;
+    --phosphor-main: #111111;
+    --phosphor-dim: #999999;
+    --phosphor-bright: #000000;
+    --crt-scanline: rgba(255, 255, 255, 0.5);
+    --monitor-bg: #f4f4f4;
+    --element-bg: #ffffff;
+}

@@ -1,0 +1,126 @@
+.screen-centered {
+    justify-content: center;
+    align-items: center;
+}
+
+.feedback-panel,
+.end-panel {
+    width: 100%;
+    max-width: 640px;
+    border: 4px solid var(--phosphor-main);
+    padding: 24px;
+    background: var(--element-bg);
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.1);
+    margin: auto;
+}
+
+.feedback-panel h2,
+.end-panel h1 {
+    border-bottom: 2px dashed var(--phosphor-main);
+    padding-bottom: 10px;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    margin-top: 0;
+}
+
+.feed-desc {
+    font-family: 'Courier Prime', monospace;
+    font-size: clamp(1rem, 3.5vw, 1.3rem);
+    margin: 16px 0;
+    font-weight: bold;
+}
+
+.feed-change {
+    text-align: right;
+    font-size: clamp(2rem, 8vw, 3rem);
+    font-weight: 900;
+}
+
+.day-summary-list {
+    max-height: 200px;
+    overflow-y: auto;
+    margin: 12px 0;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.9rem;
+    border: 2px solid var(--phosphor-dim);
+    padding: 8px;
+}
+
+.day-summary-item {
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px dotted var(--phosphor-dim);
+}
+
+.end-panel {
+    text-align: center;
+    padding: 28px 20px;
+}
+
+.end-panel h1 {
+    font-size: clamp(2rem, 10vw, 4rem);
+    border: none;
+    margin: 0;
+}
+
+.end-divider {
+    width: 100%;
+    height: 4px;
+    background: var(--phosphor-main);
+    margin: 16px 0;
+}
+
+.end-result {
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    font-weight: 900;
+    margin-bottom: 16px;
+}
+
+.end-msg {
+    font-family: 'Courier Prime', monospace;
+    font-size: clamp(1rem, 3.5vw, 1.3rem);
+    font-weight: bold;
+    max-width: 600px;
+    margin: 0 auto 20px;
+}
+
+.end-portraits {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    margin: 20px 0;
+}
+
+@media (min-width: 768px) {
+    .end-portraits {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+.screen-create h2 {
+    margin-top: 0;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.stats-panel {
+    margin-bottom: 20px;
+    background: var(--element-bg);
+    padding: 15px;
+    border: 3px solid var(--phosphor-main);
+}
+
+.stats-panel-title {
+    margin: 5px 0;
+    font-size: 1rem;
+    font-weight: bold;
+    border-bottom: 2px solid var(--phosphor-main);
+    padding-bottom: 5px;
+}
+
+.points-display {
+    text-align: right;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-top: 10px;
+}

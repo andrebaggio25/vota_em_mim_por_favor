@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f4f4">
+    <link rel="manifest" href="manifest.json">
+    <title>VOTE EM MIM, POR FAVOR</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/screens.css">
+    <link rel="stylesheet" href="css/election.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/tutorial.css">
+</head>
+
+<body>
+
+    <div id="start-overlay">
+        <h1>VOTE EM MIM, POR FAVOR</h1>
+        <p class="blink">[ SISTEMA DE CAMPANHA EM PAPEL ]</p>
+        <p id="save-meta" class="overlay-meta hidden"></p>
+        <p id="last-run-meta" class="overlay-meta"></p>
+        <div class="overlay-actions">
+            <button type="button" id="btn-continue" class="btn-main hidden" style="text-align:center;">CONTINUAR CAMPANHA</button>
+            <span id="save-continue-hint" class="overlay-hint hidden"></span>
+            <button type="button" id="btn-new-game" class="btn-main" style="text-align:center;">NOVA CAMPANHA</button>
+            <button type="button" id="btn-gallery" class="btn-main" style="text-align:center;">GALERIA DE FINAIS</button>
+        </div>
+    </div>
+
+    <div id="monitor">
+        <div class="header">
+            <span>SISTEMA DE CAMPANHA v3.0 (B&W)</span>
+            <div class="header-actions">
+                <button type="button" id="btn-help" class="icon-btn" title="Ajuda">?</button>
+                <button type="button" id="btn-sfx-toggle" class="icon-btn">SFX ON</button>
+                <span id="date-display">DIA 00</span>
+            </div>
+        </div>
+
+        <div id="screen-create" class="screen-content active">
+            <div class="split-layout create-layout">
+                <div class="left-panel create-portrait-panel">
+                    <button type="button" id="btn-toggle-portrait" class="btn-main btn-compact create-toggle-portrait">EDITAR RETRATO ▼</button>
+                    <div id="create-portrait-wrap" class="create-portrait-wrap">
+                        <div class="photo-container" id="player-photo"></div>
+                        <div class="cust-panel">
+                            <div id="cust-container"></div>
+                            <button type="button" id="btn-randomize" class="btn-main"
+                                style="margin-top:10px;margin-bottom:0;text-align:center;font-size:1.1rem;padding:8px;">&#9860; ALEATÓRIO</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <h2>FICHA DO CANDIDATO</h2>
+                    <div class="name-grid">
+                        <div>
+                            <label style="font-size:1rem;font-weight:bold;">NOME DE URNA</label>
+                            <input type="text" id="input-name" class="retro-input" maxlength="12" placeholder="DIGITE NOME" value="CANDIDATO">
+                        </div>
+                        <div>
+                            <label style="font-size:1rem;font-weight:bold;">NÚMERO</label>
+                            <input type="number" id="input-num" class="retro-input" placeholder="99" value="99">
+                        </div>
+                    </div>
+                    <div class="stats-panel">
+                        <p class="stats-panel-title">DISTRIBUA 5 PONTOS DE ATRIBUTO:</p>
+                        <div id="stats-container"></div>
+                        <div class="points-display">PONTOS: <span id="points-left">5</span></div>
+                    </div>
+                    <div class="difficulty-panel">
+                        <p class="difficulty-panel-title">MODO DE CAMPANHA:</p>
+                        <div class="difficulty-btns">
+                            <button type="button" class="btn-main difficulty-btn active" data-difficulty="normal">NORMAL<div class="difficulty-hint">Balance padrão.</div></button>
+                            <button type="button" class="btn-main difficulty-btn" data-difficulty="friendly">IMPRENSA AMIGA<div class="difficulty-hint">Rivais sobem menos.</div></button>
+                            <button type="button" class="btn-main difficulty-btn" data-difficulty="nightmare">DATAHOLLE PESADELO<div class="difficulty-hint">Mais difícil; você começa com 6%.</div></button>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-start-campaign" class="btn-main create-cta-desktop">REGISTRAR CANDIDATURA &gt;&gt;</button>
+                </div>
+            </div>
+            <div class="create-sticky-bar">
+                <span class="create-sticky-points">PONTOS: <span id="points-left-sticky">5</span></span>
+                <button type="button" id="btn-start-campaign-sticky" class="btn-main">REGISTRAR &gt;&gt;</button>
+            </div>
+        </div>
+
+        <div id="screen-game" class="screen-content">
+            <div id="day-briefing" class="briefing-box hidden"></div>
+            <div class="split-layout">
+                <div class="left-panel">
+                    <div class="cand-card">
+                        <div class="cand-name" id="game-cand-name">NOME</div>
+                        <div class="cand-num" id="game-cand-num">99</div>
+                    </div>
+                    <div class="poll-block">
+                        <div class="poll-block-label">VOCÊ — <span id="game-cand-name-inline">NOME</span></div>
+                        <div class="poll-bar-container">
+                            <div class="poll-marker"></div>
+                            <div class="poll-fill" id="poll-fill" style="width:7%;"></div>
+                        </div>
+                        <div class="poll-val" id="poll-val">7%</div>
+                    </div>
+                    <div class="poll-block race-panel" id="race-panel-wrap">
+                        <button type="button" id="btn-toggle-race" class="race-toggle-btn">VER CORRIDA ▼</button>
+                        <div class="poll-block-label">DATAHOLLE — CORRIDA ELEITORAL</div>
+                        <div id="race-leaderboard" class="race-leaderboard race-leaderboard--collapsible"></div>
+                    </div>
+                    <div class="resource-panel" id="resource-display" aria-label="Recursos da campanha">
+                        <div class="resource-panel__head">RECURSOS DA CAMPANHA</div>
+                        <div class="resource-grid">
+                            <div class="resource-stat resource-stat--scandal">
+                                <span class="resource-stat__glyph" aria-hidden="true">☣</span>
+                                <span class="resource-stat__label">ESCÂNDALO</span>
+                                <span class="resource-stat__val" data-resource="scandal">0</span>
+                                <div class="resource-stat__bar"><div class="resource-stat__fill" data-bar="scandal" style="width:0%"></div></div>
+                            </div>
+                            <div class="resource-stat resource-stat--fund">
+                                <span class="resource-stat__glyph" aria-hidden="true">$</span>
+                                <span class="resource-stat__label">CAIXA</span>
+                                <span class="resource-stat__val" data-resource="fund">5</span>
+                                <div class="resource-stat__bar"><div class="resource-stat__fill" data-bar="fund" style="width:50%"></div></div>
+                            </div>
+                            <div class="resource-stat resource-stat--promises">
+                                <span class="resource-stat__glyph" aria-hidden="true">★</span>
+                                <span class="resource-stat__label">PROMESSAS</span>
+                                <span class="resource-stat__val" data-resource="promises">0</span>
+                                <div class="resource-stat__bar"><div class="resource-stat__fill" data-bar="promises" style="width:0%"></div></div>
+                                <span class="resource-prom-status hidden" id="resource-prom-status"></span>
+                            </div>
+                        </div>
+                        <div class="resource-arcs hidden" id="resource-arcs"></div>
+                        <div class="resource-meta">
+                            <span class="resource-meta__badge">META</span>
+                            <span class="resource-meta__text">1º LUGAR · <strong>50%</strong> = VITÓRIA DIRETA</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div id="debate-score-hud" class="debate-score-hud hidden">PLACAR DEBATE</div>
+                    <div class="event-header">
+                        <div id="npc-avatar-box" class="photo-container photo-container--sm"></div>
+                        <div class="event-title" id="event-title">O DEBATE</div>
+                    </div>
+                    <div class="dialogue-box" id="event-text">Carregando cenário político...</div>
+                    <div id="typewriter-hint" class="typewriter-hint hidden">TOQUE PARA PULAR</div>
+                    <div id="options-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-feedback" class="screen-content screen-centered">
+            <div class="feedback-panel">
+                <h2 id="feed-title">RESULTADO</h2>
+                <p id="feed-desc" class="feed-desc">...</p>
+                <div id="day-summary-list" class="day-summary-list hidden"></div>
+                <div id="feed-change" class="feed-change">+0%</div>
+                <div id="feed-resources" class="feed-resources hidden"></div>
+                <button type="button" id="feed-btn" class="btn-main">CONTINUAR</button>
+            </div>
+        </div>
+
+        <div id="screen-election" class="screen-content">
+            <div class="election-stage">
+                <div class="election-broadcast-title">TRANSMISSÃO OFICIAL — APURAÇÃO EM TEMPO REAL</div>
+                <div id="election-apuracao-list" class="election-apuracao-list"></div>
+                <div class="election-ticker-wrap">
+                    <div class="election-ticker" id="election-ticker">Aguardando apuração...</div>
+                </div>
+                <div class="election-reveal" id="election-reveal"></div>
+                <div id="breaking-overlay" class="breaking-overlay hidden">
+                    <div class="breaking-label" id="breaking-title">BREAKING</div>
+                    <p id="breaking-text" style="font-family:'Courier Prime',monospace;font-weight:bold;"></p>
+                    <div id="breaking-opts"></div>
+                </div>
+                <button type="button" id="election-continue-btn" class="btn-main" disabled style="text-align:center;">CONTINUAR &gt;&gt;</button>
+            </div>
+        </div>
+
+        <div id="screen-gallery" class="screen-content screen-centered">
+            <div class="feedback-panel" style="max-width:100%;">
+                <h2>GALERIA DE FINAIS</h2>
+                <p style="font-size:0.85rem;margin-bottom:12px;">Finais desbloqueados em campanhas anteriores.</p>
+                <div id="gallery-grid" class="gallery-grid"></div>
+                <button type="button" id="btn-gallery-back" class="btn-main" style="margin-top:16px;text-align:center;">VOLTAR</button>
+            </div>
+        </div>
+
+        <div id="screen-end" class="screen-content screen-centered">
+            <div class="end-panel">
+                <h1 id="end-header">APURAÇÃO</h1>
+                <div class="end-divider"></div>
+                <div id="end-unlocked-card" class="end-unlocked-card hidden">
+                    <div class="end-unlocked-label">FINAL DESBLOQUEADO</div>
+                    <div class="end-unlocked-icon" id="end-unlocked-icon">[???]</div>
+                    <div class="end-unlocked-title" id="end-unlocked-title">—</div>
+                    <div class="end-unlocked-teaser" id="end-unlocked-teaser">—</div>
+                </div>
+                <div class="end-portraits" id="end-portraits"></div>
+                <div class="end-result" id="end-result">VOTOS: 0%</div>
+                <p class="end-msg" id="end-msg">...</p>
+                <div class="end-actions">
+                    <button type="button" id="btn-end-gallery" class="btn-main">VER GALERIA</button>
+                    <button type="button" id="btn-end-new" class="btn-main">NOVA CAMPANHA</button>
+                    <button type="button" id="btn-end-share" class="btn-main">COPIAR RESULTADO</button>
+                    <button type="button" id="btn-end-clear" class="btn-main btn-danger">APAGAR PROGRESSO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-modal" class="game-modal hidden">
+        <div class="game-modal-panel">
+            <div class="game-modal-title" id="modal-title">AVISO</div>
+            <p class="game-modal-message" id="modal-message"></p>
+            <div class="game-modal-actions">
+                <button type="button" id="modal-btn-primary" class="btn-main">OK</button>
+                <button type="button" id="modal-btn-secondary" class="btn-main hidden">CANCELAR</button>
+                <button type="button" id="modal-btn-copy" class="btn-main hidden">COPIAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

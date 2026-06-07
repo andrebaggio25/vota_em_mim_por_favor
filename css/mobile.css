@@ -1,0 +1,23 @@
+@media (min-width: 768px) {
+    #monitor {
+        padding: 30px;
+        min-height: 100vh;
+    }
+
+    .split-layout {
+        display: grid;
+        grid-template-columns: minmax(280px, 350px) 1fr;
+        gap: 30px;
+        height: 100%;
+    }
+
+    .name-grid {
+        grid-template-columns: 3fr 1fr;
+        gap: 20px;
+    }
+
+    .feedback-panel,
+    .end-panel {
+        width: 70%;
+    }
+}
