@@ -88,4 +88,11 @@ export function getFallbackEvents({ day, phase }) {
     }).filter((e) => (e.minDay ?? 1) <= day && day <= (e.maxDay ?? 29));
 }
 
-export { ELECTION_DAY_EVENTS, ELECTION_MICRO_EVENTS, RUNOFF_EVENTS } from './election-day.js';
+export {
+    ELECTION_DAY_EVENTS,
+    ELECTION_MICRO_EVENTS,
+    RUNOFF_EVENTS,
+    getElectionDayQueue,
+    pickElectionMicroEvents,
+    pickElectionOptionalEvents,
+} from './election-day.js';

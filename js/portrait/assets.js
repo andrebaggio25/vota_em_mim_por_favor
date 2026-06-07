@@ -96,6 +96,8 @@ export const CUST = [
     { key: 'acc', label: 'ACESSÓRIO' },
 ];
 
+export const BOLINHA_VISUAL = { kind: 'dog' };
+
 export function randomVisual() {
     const v = {};
     CUST.forEach((c) => {
@@ -104,7 +106,51 @@ export function randomVisual() {
     return v;
 }
 
+function renderDogPortrait(targetId) {
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    const uid = `noise-${targetId}`;
+
+    el.innerHTML = `
+    <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="100" height="130" fill="#ffffff"/>
+        <!-- orelhas caídas -->
+        <ellipse cx="28" cy="52" rx="14" ry="22" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+        <ellipse cx="72" cy="52" rx="14" ry="22" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+        <!-- cabeça -->
+        <ellipse cx="50" cy="58" rx="28" ry="26" fill="#f0f0f0" stroke="#000" stroke-width="1.5"/>
+        <!-- focinho -->
+        <ellipse cx="50" cy="72" rx="16" ry="12" fill="#e8e8e8" stroke="#000" stroke-width="1.5"/>
+        <ellipse cx="50" cy="78" rx="8" ry="6" fill="#000"/>
+        <!-- olhos -->
+        <circle cx="40" cy="54" r="5" fill="#fff" stroke="#000" stroke-width="1"/>
+        <circle cx="60" cy="54" r="5" fill="#fff" stroke="#000" stroke-width="1"/>
+        <circle cx="40" cy="54" r="2.5" fill="#000"/>
+        <circle cx="60" cy="54" r="2.5" fill="#000"/>
+        <circle cx="41" cy="53" r="1" fill="#fff"/>
+        <circle cx="61" cy="53" r="1" fill="#fff"/>
+        <!-- boca / língua -->
+        <path d="M 44,82 Q 50,88 56,82" fill="none" stroke="#000" stroke-width="1.2"/>
+        <ellipse cx="50" cy="90" rx="5" ry="4" fill="#ccc" stroke="#000" stroke-width="1"/>
+        <!-- coleira com número 01 -->
+        <path d="M 30,82 Q 50,92 70,82" fill="none" stroke="#000" stroke-width="3"/>
+        <rect x="42" y="84" width="16" height="8" fill="#000" stroke="#000" stroke-width="0.5"/>
+        <text x="50" y="90" text-anchor="middle" font-size="6" fill="#fff" font-family="monospace" font-weight="bold">01</text>
+        <!-- corpo / pescoço -->
+        <path d="M 35,88 L 30,110 L 70,110 L 65,88 Z" fill="#e0e0e0" stroke="#000" stroke-width="1.5"/>
+        <filter id="${uid}">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="noise"/>
+            <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 5 -2" result="highContrastNoise"/>
+        </filter>
+        <rect width="100" height="130" filter="url(#${uid})" opacity="0.1"/>
+    </svg>`;
+}
+
 export function renderPortrait(targetId, visual) {
+    if (visual?.kind === 'dog') {
+        renderDogPortrait(targetId);
+        return;
+    }
     const el = document.getElementById(targetId);
     if (!el) return;
     const facePath = ASSETS.face[visual.face];

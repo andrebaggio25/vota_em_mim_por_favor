@@ -461,5 +461,26 @@ console.log('\n=== RUNOFF no index ===');
 if (getEventById('runoff_debate_final')) ok('runoff_debate_final em getEventById');
 else fail('runoff', 'missing');
 
+console.log('\n=== Eleição dia 30 ===');
+const { getElectionDayQueue, pickElectionMicroEvents, pickElectionOptionalEvents, ELECTION_MICRO_EVENTS } = await import('../data/events/election-day.js');
+createCampaignState('normal');
+campaign.day = 30;
+const q = getElectionDayQueue(campaign);
+if (q.every((id) => getEventById(id))) ok('getElectionDayQueue IDs válidos');
+else fail('election queue ids', q.filter((id) => !getEventById(id)).join(','));
+if (q.length >= 6 && q.length <= 9) ok(`fila eleição tamanho ${q.length} (6–9)`);
+else fail('election queue size', q.length);
+if (q[0] === 'eleicao_abre_urnas' && q[1] === 'eleicao_fila') ok('âncoras início da fila');
+else fail('election anchors start', q.slice(0, 2).join(','));
+if (q[q.length - 2] === 'eleicao_ultima_decisao' && q[q.length - 1] === 'eleicao_comicio_final') ok('âncoras fim da fila');
+else fail('election anchors end', q.slice(-2).join(','));
+const opt = pickElectionOptionalEvents(campaign);
+if (opt.length >= 0 && opt.every((id) => getEventById(id)?.electionOptional)) ok('pickElectionOptionalEvents retorna opcionais');
+else fail('election optional pick', opt.join(','));
+const micros = pickElectionMicroEvents(ELECTION_MICRO_EVENTS, 3);
+const microIds = new Set(micros.map((m) => m.id));
+if (micros.length >= 2 && micros.length <= 3 && microIds.size === micros.length) ok('pickElectionMicroEvents sem repetição');
+else fail('election micro pick', micros.map((m) => m.id).join(','));
+
 console.log(`\n${passed} passed, ${failed} failed\n`);
 process.exit(failed > 0 ? 1 : 0);

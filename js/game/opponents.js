@@ -1,4 +1,4 @@
-import { randomVisual, renderPortrait } from '../portrait/assets.js';
+import { BOLINHA_VISUAL, randomVisual, renderPortrait } from '../portrait/assets.js';
 import { player } from './player.js';
 import { campaign } from './campaign.js';
 import { getDifficultyModifiers } from '../config/difficulty.js';
@@ -27,7 +27,7 @@ export function createOpponents() {
         opponents.push({
             ...def,
             votes: 0,
-            visual: randomVisual(),
+            visual: def.id === 'op_spoiler' ? { ...BOLINHA_VISUAL } : randomVisual(),
         });
     });
     distributeInitialOpponentShares(campaign.votes ?? player.votes ?? 7);
@@ -64,11 +64,16 @@ export function getOpponentForEvent(event) {
     return null;
 }
 
+function resolveOpponentVisual(op) {
+    if (!op) return randomVisual();
+    if (op.id === 'op_spoiler') return { ...BOLINHA_VISUAL };
+    return op.visual ?? randomVisual();
+}
+
 export function getNpcVisual(event, fixedOpponent = null) {
-    if (fixedOpponent?.visual) return fixedOpponent.visual;
+    if (fixedOpponent) return resolveOpponentVisual(fixedOpponent);
     const op = getOpponentForEvent(event);
-    if (op) return op.visual;
-    return randomVisual();
+    return resolveOpponentVisual(op);
 }
 
 export function applyOpponentGain(gains) {
@@ -119,7 +124,8 @@ export function renderLeaderboardUI(containerId) {
         .join('');
     board.forEach((entry) => {
         const pid = `race-photo-${entry.id}`;
-        if (entry.visual) renderPortrait(pid, entry.visual);
+        const visual = entry.id === 'op_spoiler' ? BOLINHA_VISUAL : entry.visual;
+        if (visual) renderPortrait(pid, visual);
     });
 
     syncMobileRacePanel();
@@ -129,10 +135,8 @@ function syncMobileRacePanel() {
     const el = document.getElementById('race-leaderboard');
     const toggle = document.getElementById('btn-toggle-race');
     if (!el || !toggle || !window.matchMedia('(max-width: 639px)').matches) return;
-    if (campaign.day <= 3) {
-        el.classList.add('race-leaderboard--open');
-        toggle.innerText = 'OCULTAR CORRIDA ▲';
-    }
+    el.classList.add('race-leaderboard--open');
+    toggle.innerText = 'OCULTAR CORRIDA ▲';
 }
 
 /** Migra save antigo com rival único */

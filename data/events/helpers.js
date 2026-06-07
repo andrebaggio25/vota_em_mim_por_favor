@@ -26,6 +26,8 @@ export function ev(id, title, text, opts, meta = {}) {
         runoffBonus: meta.runoffBonus ?? null,
         debate: meta.debate ?? null,
         minPromises: meta.minPromises ?? null,
+        minScandal: meta.minScandal ?? null,
+        electionOptional: meta.electionOptional ?? false,
         runtime: meta.runtime ?? null,
         topic: meta.topic ?? null,
         textTemplate: meta.textTemplate ?? null,

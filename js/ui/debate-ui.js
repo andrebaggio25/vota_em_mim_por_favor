@@ -15,7 +15,12 @@ import { ensureDebateRoundPlayable } from '../game/option-safety.js';
 import { buildOptionButtonContent, formatDebateChoicePreview } from '../game/option-preview.js';
 import SFX from '../audio/sfx.js';
 
+export function setDebateMode(on) {
+    document.getElementById('screen-game')?.classList.toggle('screen-game--debate', on);
+}
+
 export function renderDebateUI({ onChoice, onComplete, onRoundComplete }) {
+    setDebateMode(true);
     const round = getCurrentRound();
     if (!round || isDebateComplete()) {
         onComplete?.();
@@ -73,7 +78,7 @@ export function renderDebateUI({ onChoice, onComplete, onRoundComplete }) {
         if (locked && choice.req > 0) {
             label = `[REQ: ${choice.stat} ${choice.req}] ${choice.lbl}`;
         }
-        const preview = formatDebateChoicePreview(choice, campaign);
+        const preview = formatDebateChoicePreview(choice);
         btn.innerHTML = buildOptionButtonContent(label, preview);
         btn.disabled = locked;
         markButtonAwaitTypewriter(btn, locked);
@@ -97,4 +102,5 @@ export function renderDebateUI({ onChoice, onComplete, onRoundComplete }) {
 
 export function hideDebateHud() {
     document.getElementById('debate-score-hud')?.classList.add('hidden');
+    setDebateMode(false);
 }

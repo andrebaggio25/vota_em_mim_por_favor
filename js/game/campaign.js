@@ -17,10 +17,11 @@ import { BRIEFING_TEMPLATES, getPhaseForDay } from '../../data/schedule.js';
 import { resolveEnding } from '../../data/endings.js';
 import { saveGame, clearSave } from './save.js';
 import { switchScreen, typeWriter, setDateDisplay, setBriefing, updateResources, refreshPollUI, cancelTypeWriter, markButtonAwaitTypewriter } from '../ui/screens.js';
-import { renderPortrait } from '../portrait/assets.js';
+import { BOLINHA_VISUAL, renderPortrait } from '../portrait/assets.js';
 import { startElectionDay, resumeElectionDay, serializeElectionState, restoreElectionState } from './election-day.js';
 import { markLifetimeSeen } from './lifetime-seen.js';
 import { runDebateEvent } from './debate-runner.js';
+import { hideDebateHud } from '../ui/debate-ui.js';
 import { serializeDebateState } from './debate.js';
 import { getSelectedDifficulty, getDifficultyModifiers } from '../config/difficulty.js';
 import { initOpponentRelations, restoreOpponentRelations } from './relations.js';
@@ -32,7 +33,7 @@ import { buildEventPrepContext, prepareEventForDisplay, prepareOptForResolve } f
 import { applyOptionEffects, canSelectOption } from './apply-effects.js';
 import { ensurePlayableOpts } from './option-safety.js';
 import { formatResourceDelta } from './resource-delta.js';
-import { buildOptionButtonContent, formatOptionPreview, getOptionPreviewContext } from './option-preview.js';
+import { buildOptionButtonContent, formatOptionPreview } from './option-preview.js';
 import { saveLastRun } from './last-run.js';
 import { getCatalogEntry } from '../../data/endings-catalog.js';
 import { showEndScreen } from '../ui/end-screen.js';
@@ -123,6 +124,8 @@ export function restoreState(data) {
     if (data.opponents?.length) {
         opponents.length = 0;
         data.opponents.forEach((o) => opponents.push({ ...o, visual: { ...o.visual } }));
+        const bolinha = opponents.find((o) => o.id === 'op_spoiler');
+        if (bolinha) bolinha.visual = { ...BOLINHA_VISUAL };
     } else if (data.rival) {
         migrateFromRival(data.rival);
     }
@@ -335,6 +338,7 @@ export function loadDay() {
 }
 
 function renderEventUI(ev, prepCtx, displayEv) {
+    hideDebateHud();
     const fresh = isLifetimeFresh(ev.id);
     const novo = fresh ? '  [NOVO]' : '';
     document.getElementById('event-title').innerText = `${displayEv.title}${novo}  [${campaign.eventIndex}/${campaign.eventTotal}]`;
@@ -342,7 +346,6 @@ function renderEventUI(ev, prepCtx, displayEv) {
 
     const cont = document.getElementById('options-container');
     cont.innerHTML = '';
-    const previewCtx = getOptionPreviewContext();
     const playableOpts = ensurePlayableOpts(displayEv.opts, campaign, player);
     playableOpts.forEach((opt) => {
         const btn = document.createElement('button');
@@ -358,7 +361,7 @@ function renderEventUI(ev, prepCtx, displayEv) {
         if (opt.cost && campaign.fund < opt.cost) {
             label = `[CAIXA: ${opt.cost}] ${opt.lbl}`;
         }
-        const preview = formatOptionPreview(opt, campaign, previewCtx);
+        const preview = formatOptionPreview(opt);
         btn.innerHTML = buildOptionButtonContent(label, preview);
         btn.disabled = statLocked;
         markButtonAwaitTypewriter(btn, statLocked);

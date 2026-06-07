@@ -17,10 +17,27 @@ function initAudio() {
     SFX.play('select');
 }
 
+function openMobileCreatePortrait() {
+    if (!window.matchMedia('(max-width: 639px)').matches) return;
+    const portraitWrap = document.getElementById('create-portrait-wrap');
+    const togglePortrait = document.getElementById('btn-toggle-portrait');
+    portraitWrap?.classList.add('create-portrait-wrap--open');
+    if (togglePortrait) togglePortrait.innerText = 'EDITAR RETRATO ▲';
+}
+
+function openMobileRacePanel() {
+    if (!window.matchMedia('(max-width: 639px)').matches) return;
+    const raceBoard = document.getElementById('race-leaderboard');
+    const raceToggle = document.getElementById('btn-toggle-race');
+    raceBoard?.classList.add('race-leaderboard--open');
+    if (raceToggle) raceToggle.innerText = 'OCULTAR CORRIDA ▲';
+}
+
 function goNewCampaign() {
     hideTutorial();
     initAudio();
     switchScreen('screen-create');
+    openMobileCreatePortrait();
     requestAnimationFrame(() => showCreateTutorials());
 }
 

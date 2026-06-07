@@ -1,16 +1,5 @@
-import { STAT_SHORT } from './resource-delta.js';
-import { opponents } from './opponents.js';
-
-function opponentLabelMap() {
-    const map = {};
-    for (const op of opponents) {
-        map[op.id] = op.name?.split(' ')[0] ?? op.id;
-    }
-    return map;
-}
-
 export function getOptionPreviewContext() {
-    return { opponentLabels: opponentLabelMap() };
+    return {};
 }
 
 function fundCost(opt) {
@@ -26,15 +15,10 @@ function fundGain(opt) {
     return gain;
 }
 
-/** Preview compacto de consequências. */
-export function formatOptionPreview(opt, campaign, options = {}) {
+/** Preview compacto: apenas caixa, escândalo e promessas. */
+export function formatOptionPreview(opt) {
     if (!opt) return '';
     const parts = [];
-    const isDebate = options.isDebate ?? false;
-
-    if (opt.votes != null && opt.votes !== 0 && !isDebate) {
-        parts.push(`${opt.votes > 0 ? '+' : ''}${opt.votes}% VOTOS`);
-    }
 
     const netFund = fundGain(opt) - fundCost(opt);
     if (netFund > 0) parts.push(`+${netFund} CAIXA`);
@@ -48,37 +32,6 @@ export function formatOptionPreview(opt, campaign, options = {}) {
     if (opt.promises) {
         parts.push(`+${opt.promises} PROMESSA${opt.promises > 1 ? 'S' : ''}`);
     }
-
-    if (opt.statDelta) {
-        for (const [key, delta] of Object.entries(opt.statDelta)) {
-            if (!delta) continue;
-            const label = STAT_SHORT[key] ?? key;
-            parts.push(`${delta > 0 ? '+' : ''}${delta} ${label}`);
-        }
-    }
-
-    if (isDebate && opt.risk) parts.push('RISCO');
-
-    if (opt.promisesDebt) {
-        const debt = Math.min(4, Math.floor((campaign?.promises ?? 0) / 2));
-        if ((campaign?.promises ?? 0) >= 5 && debt > 0) {
-            parts.push(`DÍVIDA PROMESSAS -${debt}% (≥5 promessas)`);
-        } else if ((campaign?.promises ?? 0) >= 3) {
-            parts.push('RISCO DÍVIDA se ≥5 promessas');
-        }
-    }
-
-    if (opt.opponentGain && options.opponentLabels) {
-        for (const [oid, gain] of Object.entries(opt.opponentGain)) {
-            if (!gain) continue;
-            const name = options.opponentLabels[oid] ?? oid;
-            parts.push(`${name} +${gain}%`);
-        }
-    } else if (opt.vsRival || opt.attackOpponent) {
-        parts.push('IMPACTO NO RIVAL');
-    }
-
-    if (opt.runoffBonus) parts.push(`+${opt.runoffBonus} BÔNUS 2º TURNO`);
 
     return parts.join(' · ');
 }
@@ -96,15 +49,7 @@ function escapeHtml(text) {
         .replace(/>/g, '&gt;');
 }
 
-/** Preview de debate: stat usado + faixa aproximada. */
-export function formatDebateChoicePreview(choice, campaign) {
-    const base = formatOptionPreview(choice, campaign, { isDebate: true });
-    const stat = choice.stat;
-    const req = choice.req ?? 0;
-    const statParts = [];
-    if (stat && req > 0) statParts.push(`${STAT_SHORT[stat] ?? stat} ≥ ${req}`);
-    else if (stat) statParts.push(STAT_SHORT[stat] ?? stat);
-    const scoreHint = choice.score != null ? `~${choice.score}–${(choice.score ?? 1) + 2} pts` : '';
-    const meta = [statParts.join(' '), scoreHint].filter(Boolean).join(' · ');
-    return [meta, base].filter(Boolean).join(' · ');
+/** Preview de debate: mesmos efeitos visíveis das opções comuns. */
+export function formatDebateChoicePreview(choice) {
+    return formatOptionPreview(choice);
 }

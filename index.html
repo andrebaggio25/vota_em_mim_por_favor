@@ -44,8 +44,8 @@
         <div id="screen-create" class="screen-content active">
             <div class="split-layout create-layout">
                 <div class="left-panel create-portrait-panel">
-                    <button type="button" id="btn-toggle-portrait" class="btn-main btn-compact create-toggle-portrait">EDITAR RETRATO ▼</button>
-                    <div id="create-portrait-wrap" class="create-portrait-wrap">
+                    <button type="button" id="btn-toggle-portrait" class="btn-main btn-compact create-toggle-portrait">EDITAR RETRATO ▲</button>
+                    <div id="create-portrait-wrap" class="create-portrait-wrap create-portrait-wrap--open">
                         <div class="photo-container" id="player-photo"></div>
                         <div class="cust-panel">
                             <div id="cust-container"></div>
@@ -105,9 +105,9 @@
                         <div class="poll-val" id="poll-val">7%</div>
                     </div>
                     <div class="poll-block race-panel" id="race-panel-wrap">
-                        <button type="button" id="btn-toggle-race" class="race-toggle-btn">VER CORRIDA ▼</button>
+                        <button type="button" id="btn-toggle-race" class="race-toggle-btn">OCULTAR CORRIDA ▲</button>
                         <div class="poll-block-label">DATAHOLLE — CORRIDA ELEITORAL</div>
-                        <div id="race-leaderboard" class="race-leaderboard race-leaderboard--collapsible"></div>
+                        <div id="race-leaderboard" class="race-leaderboard race-leaderboard--collapsible race-leaderboard--open"></div>
                     </div>
                     <div class="resource-panel" id="resource-display" aria-label="Recursos da campanha">
                         <div class="resource-panel__head">RECURSOS DA CAMPANHA</div>
@@ -115,18 +115,21 @@
                             <div class="resource-stat resource-stat--scandal">
                                 <span class="resource-stat__glyph" aria-hidden="true">☣</span>
                                 <span class="resource-stat__label">ESCÂNDALO</span>
+                                <span class="resource-stat__hint">Risco de crise</span>
                                 <span class="resource-stat__val" data-resource="scandal">0</span>
                                 <div class="resource-stat__bar"><div class="resource-stat__fill" data-bar="scandal" style="width:0%"></div></div>
                             </div>
                             <div class="resource-stat resource-stat--fund">
                                 <span class="resource-stat__glyph" aria-hidden="true">$</span>
                                 <span class="resource-stat__label">CAIXA</span>
+                                <span class="resource-stat__hint">Dinheiro de campanha</span>
                                 <span class="resource-stat__val" data-resource="fund">5</span>
                                 <div class="resource-stat__bar"><div class="resource-stat__fill" data-bar="fund" style="width:50%"></div></div>
                             </div>
                             <div class="resource-stat resource-stat--promises">
                                 <span class="resource-stat__glyph" aria-hidden="true">★</span>
                                 <span class="resource-stat__label">PROMESSAS</span>
+                                <span class="resource-stat__hint">Dívidas com eleitor</span>
                                 <span class="resource-stat__val" data-resource="promises">0</span>
                                 <div class="resource-stat__bar"><div class="resource-stat__fill" data-bar="promises" style="width:0%"></div></div>
                                 <span class="resource-prom-status hidden" id="resource-prom-status"></span>

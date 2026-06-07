@@ -3,7 +3,7 @@ import { player } from './player.js';
 import { opponents, getNpcVisual } from './opponents.js';
 import { normalizeVoteList } from './vote-shares.js';
 import { getEventById, ELECTION_MICRO_EVENTS } from '../../data/events/index.js';
-import { getElectionDayQueue, RUNOFF_EVENTS } from '../../data/events/election-day.js';
+import { getElectionDayQueue, pickElectionMicroEvents, RUNOFF_EVENTS } from '../../data/events/election-day.js';
 import { resetDaySummary, recordTurn } from './day-summary.js';
 import { switchScreen, typeWriter, setDateDisplay, setBriefing, refreshPollUI, cancelTypeWriter, pulsePoll, setFeedbackResources, markButtonAwaitTypewriter } from '../ui/screens.js';
 import { renderPortrait } from '../portrait/assets.js';
@@ -15,7 +15,7 @@ import { buildEventPrepContext, prepareEventForDisplay, prepareOptForResolve } f
 import { applyOptionEffects, canSelectOption } from './apply-effects.js';
 import { formatResourceDelta } from './resource-delta.js';
 import { ensurePlayableOpts, ensureMicroPlayableOpts } from './option-safety.js';
-import { buildOptionButtonContent, formatOptionPreview, getOptionPreviewContext } from './option-preview.js';
+import { buildOptionButtonContent, formatOptionPreview } from './option-preview.js';
 import { showTutorial, shouldShowTutorial } from '../ui/tutorial.js';
 
 let electionQueue = [];
@@ -43,6 +43,17 @@ export function isElectionDayActive() {
     return campaign.day === 30;
 }
 
+export function setElectionMode(on) {
+    document.getElementById('monitor')?.classList.toggle('monitor--election', on);
+}
+
+function getElectionBriefing() {
+    if (campaign.scandal >= 70 && campaign.scandal < 90) {
+        return 'DIA DECISIVO. Surpresas possíveis a qualquer hora. CPI ameaça suspensão — apuração só para se escândalo ≥ 90.';
+    }
+    return 'DIA DECISIVO. Surpresas possíveis a qualquer hora. Cada escolha conta.';
+}
+
 export function startElectionDay() {
     resetDaySummary();
     runoffBonusTotal = 0;
@@ -55,11 +66,8 @@ export function startElectionDay() {
     campaign.eventTotal = electionQueue.length;
     campaign.eventIndex = 0;
     setDateDisplay(getElectionActLabel(1));
-    if (campaign.scandal >= 70 && campaign.scandal < 90) {
-        setBriefing('HOJE É O DIA. CPI ameaça suspensão — apuração só para se escândalo ≥ 90.');
-    } else {
-        setBriefing('HOJE É O DIA. Sem pool aleatório. Cada minuto conta.');
-    }
+    setBriefing(getElectionBriefing());
+    setElectionMode(true);
     refreshPollUI();
     switchScreen('screen-game');
     if (shouldShowTutorial('election_day')) {
@@ -82,6 +90,7 @@ function showElectionApuracaoPendingFeedback() {
     campaign.electionAct = 2;
     campaign.activeScreen = 'feedback';
     setDateDisplay(getElectionActLabel(2));
+    setElectionMode(true);
     setFeedbackResources('');
     switchScreen('screen-feedback');
     document.getElementById('feed-title').innerText = 'DIA DA ELEIÇÃO';
@@ -139,7 +148,6 @@ function showElectionEvent() {
 
     const cont = document.getElementById('options-container');
     cont.innerHTML = '';
-    const previewCtx = getOptionPreviewContext();
     const playableOpts = ensurePlayableOpts(displayEv.opts, campaign, player);
     playableOpts.forEach((opt) => {
         const btn = document.createElement('button');
@@ -155,7 +163,7 @@ function showElectionEvent() {
         if (opt.cost && campaign.fund < opt.cost) {
             label = `[CAIXA: ${opt.cost}] ${opt.lbl}`;
         }
-        const preview = formatOptionPreview(opt, campaign, previewCtx);
+        const preview = formatOptionPreview(opt);
         btn.innerHTML = buildOptionButtonContent(label, preview);
         btn.disabled = statLocked;
         markButtonAwaitTypewriter(btn, statLocked);
@@ -264,11 +272,13 @@ function computeFinalTargets(useSaved = false) {
 
 export function startApuracao(resume = false) {
     if (campaign.scandal >= 90) {
+        setElectionMode(false);
         finishCampaign({ earlyExit: false, finalVotes: buildFinalLeaderboard() });
         return;
     }
 
     campaign.electionAct = 3;
+    setElectionMode(true);
     electionFeedbackPending = false;
     switchScreen('screen-election');
     setDateDisplay(getElectionActLabel(3));
@@ -330,7 +340,12 @@ function runApuracaoAnimation(targets) {
     const start = performance.now();
     let apuracaoBonus = 0;
     let microShown = 0;
-    const micros = ELECTION_MICRO_EVENTS.filter(() => Math.random() > 0.45).slice(0, 2);
+    const micros = pickElectionMicroEvents(ELECTION_MICRO_EVENTS, 3);
+    const microWindows = [
+        { idx: 0, min: 0.2, max: 0.35 },
+        { idx: 1, min: 0.45, max: 0.6 },
+        { idx: 2, min: 0.7, max: 0.85 },
+    ];
     let lastTickStep = -1;
 
     const finishUI = () => {
@@ -384,23 +399,17 @@ function runApuracaoAnimation(targets) {
             if (pctEl) pctEl.innerText = `${pct}%`;
         });
 
-        if (t > 0.35 && t < 0.5 && microShown === 0 && micros[0]) {
-            microShown = 1;
-            showMicroEvent(micros[0], (d, opt) => {
-                apuracaoBonus += d;
-                if (opt?.scandal) {
-                    campaign.scandal = Math.min(100, campaign.scandal + opt.scandal);
-                }
-            });
-        }
-        if (t > 0.65 && t < 0.8 && microShown === 1 && micros[1]) {
-            microShown = 2;
-            showMicroEvent(micros[1], (d, opt) => {
-                apuracaoBonus += d;
-                if (opt?.scandal) {
-                    campaign.scandal = Math.min(100, campaign.scandal + opt.scandal);
-                }
-            });
+        for (const win of microWindows) {
+            if (microShown === win.idx && t > win.min && t < win.max && micros[win.idx]) {
+                microShown = win.idx + 1;
+                showMicroEvent(micros[win.idx], (d, opt) => {
+                    apuracaoBonus += d;
+                    if (opt?.scandal) {
+                        campaign.scandal = Math.min(100, campaign.scandal + opt.scandal);
+                    }
+                });
+                break;
+            }
         }
 
         if (t < 1) {
@@ -454,11 +463,13 @@ function onApuracaoComplete(board) {
     const playerRank = board.findIndex((e) => e.isPlayer) + 1;
 
     if (playerVotes >= 50 && playerRank === 1) {
+        setElectionMode(false);
         finishCampaign({ finalVotes: board });
         return;
     }
 
     if (playerRank > 2) {
+        setElectionMode(false);
         finishCampaign({ finalVotes: board, thirdPlace: true });
         return;
     }
@@ -470,6 +481,7 @@ function onApuracaoComplete(board) {
 
 function startRunoff(finalist) {
     campaign.electionAct = 4;
+    setElectionMode(false);
     runoffQueue = [...RUNOFF_EVENTS];
     switchScreen('screen-game');
     setDateDisplay(getElectionActLabel(4));
@@ -533,7 +545,6 @@ function showRunoffEvent() {
 
     const cont = document.getElementById('options-container');
     cont.innerHTML = '';
-    const previewCtx = getOptionPreviewContext();
     const playableOpts = ensurePlayableOpts(displayEv.opts, campaign, player);
     playableOpts.forEach((rawOpt) => {
         const btn = document.createElement('button');
@@ -549,7 +560,7 @@ function showRunoffEvent() {
         if (rawOpt.cost && campaign.fund < rawOpt.cost) {
             label = `[CAIXA: ${rawOpt.cost}] ${rawOpt.lbl}`;
         }
-        const preview = formatOptionPreview(rawOpt, campaign, previewCtx);
+        const preview = formatOptionPreview(rawOpt);
         btn.innerHTML = buildOptionButtonContent(label, preview);
         btn.disabled = locked;
         markButtonAwaitTypewriter(btn, locked);
@@ -601,6 +612,7 @@ function resolveRunoffOutcome() {
 
     const won = finalBoard[0]?.isPlayer === true;
 
+    setElectionMode(false);
     finishCampaign({
         finalVotes: finalBoard,
         runoffWon: won,
@@ -685,6 +697,7 @@ export function resumeElectionDay() {
     const act = campaign.electionAct ?? 0;
 
     if (act >= 4) {
+        setElectionMode(false);
         switchScreen('screen-game');
         const finalist = opponents.find((o) => o.id === runoffOpponentId);
         setBriefing(`SEGUNDO TURNO: ${player.name} vs ${finalist?.name ?? 'FINALISTA'}`);
@@ -693,21 +706,20 @@ export function resumeElectionDay() {
     }
 
     if (act === 3) {
+        setElectionMode(true);
         startApuracao(true);
         return;
     }
 
     if (act === 2 || electionFeedbackPending) {
+        setElectionMode(true);
         showElectionApuracaoPendingFeedback();
         return;
     }
 
     setDateDisplay(getElectionActLabel(1));
-    if (campaign.scandal >= 70 && campaign.scandal < 90) {
-        setBriefing('HOJE É O DIA. CPI ameaça suspensão — apuração só para se escândalo ≥ 90.');
-    } else {
-        setBriefing('HOJE É O DIA. Sem pool aleatório. Cada minuto conta.');
-    }
+    setBriefing(getElectionBriefing());
+    setElectionMode(true);
     refreshPollUI();
     switchScreen('screen-game');
     showElectionEvent();

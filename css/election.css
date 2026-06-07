@@ -166,3 +166,129 @@
 @media (prefers-reduced-motion: reduce) {
     .breaking-label { animation: none; }
 }
+
+/* Dia da eleição — inversão parcial no HUD (corpo da tela permanece claro) */
+#monitor.monitor--election .header {
+    background: var(--phosphor-main);
+    color: var(--element-bg);
+    border-bottom-color: var(--element-bg);
+    padding: 8px 10px;
+    margin: -5px -5px 15px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+#monitor.monitor--election .header .icon-btn {
+    background: var(--element-bg);
+    color: var(--phosphor-main);
+    border-color: var(--element-bg);
+}
+
+#monitor.monitor--election #date-display {
+    background: var(--element-bg);
+    color: var(--phosphor-main);
+    border: 2px solid var(--element-bg);
+    padding: 4px 8px;
+    font-weight: 900;
+}
+
+#monitor.monitor--election .briefing-box {
+    background: var(--phosphor-main);
+    color: var(--element-bg);
+    border-color: var(--element-bg);
+    border-style: solid;
+    border-width: 3px;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.15);
+}
+
+#monitor.monitor--election #resource-display.resource-panel {
+    border-color: var(--phosphor-main);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2), inset 0 0 0 2px var(--phosphor-main);
+}
+
+#monitor.monitor--election #resource-display .resource-panel__head {
+    background: var(--phosphor-main);
+    color: var(--element-bg);
+    letter-spacing: 0.08em;
+}
+
+#monitor.monitor--election #resource-display .resource-grid {
+    background: var(--phosphor-main);
+    color: var(--element-bg);
+}
+
+#monitor.monitor--election #resource-display .resource-stat {
+    border-right-color: rgba(255, 255, 255, 0.25);
+}
+
+#monitor.monitor--election #resource-display .resource-stat__glyph,
+#monitor.monitor--election #resource-display .resource-stat__label,
+#monitor.monitor--election #resource-display .resource-stat__hint,
+#monitor.monitor--election #resource-display .resource-stat__val {
+    color: var(--element-bg);
+}
+
+#monitor.monitor--election #resource-display .resource-stat__glyph {
+    background: var(--phosphor-main);
+    border-color: var(--element-bg);
+}
+
+#monitor.monitor--election #resource-display .resource-stat__bar {
+    border-color: var(--element-bg);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+#monitor.monitor--election #resource-display .resource-stat__fill {
+    background: repeating-linear-gradient(
+        90deg,
+        var(--element-bg),
+        var(--element-bg) 4px,
+        var(--phosphor-main) 4px,
+        var(--phosphor-main) 8px
+    );
+}
+
+#monitor.monitor--election #resource-display .resource-arcs {
+    background: rgba(0, 0, 0, 0.15);
+    border-top-color: rgba(255, 255, 255, 0.35);
+    color: var(--element-bg);
+}
+
+#monitor.monitor--election #resource-display .resource-tag {
+    background: var(--phosphor-main);
+    color: var(--element-bg);
+    border-color: var(--element-bg);
+}
+
+#monitor.monitor--election #resource-display .resource-meta {
+    background: var(--phosphor-main);
+    color: var(--element-bg);
+    border-top-color: var(--element-bg);
+}
+
+#monitor.monitor--election #resource-display .resource-meta__badge {
+    background: var(--element-bg);
+    color: var(--phosphor-main);
+    border-color: var(--element-bg);
+}
+
+#monitor.monitor--election .election-broadcast-title {
+    background: var(--phosphor-main);
+    color: var(--element-bg);
+    border-color: var(--element-bg);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+#monitor.monitor--election .feedback-panel h2 {
+    border-bottom: 4px double var(--phosphor-main);
+}
+
+#monitor.monitor--election .feedback-panel #feed-btn {
+    border-width: 4px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+}
+
+#monitor.monitor--election .breaking-overlay:not(.hidden) {
+    border-width: 5px;
+    box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.2);
+}
