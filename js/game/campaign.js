@@ -429,6 +429,7 @@ function showCurrentEvent() {
 function runDebateFlow(event) {
     document.getElementById('event-title').innerText = `${event.title}  [${campaign.eventIndex}/${campaign.eventTotal}]`;
     runDebateEvent(event, {
+        campaignDay: campaign.day,
         debateSnapshot: campaign.debateSnapshot?.eventId === event.id ? campaign.debateSnapshot : null,
         onPersist: () => {
             campaign.debateSnapshot = serializeDebateState();

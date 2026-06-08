@@ -1,13 +1,13 @@
 import { ev } from './helpers.js';
 
 export const HARD_EVENTS = [
-    ev('hard_auditoria_total', 'AUDITORIA TOTAL DA CAMPANHA',
-        'Ministério Público abre auditoria simultânea em caixa, redes e contratos de marketing. Tudo ao mesmo tempo.',
+    ev('hard_auditoria_total', 'AUDITORIA TOTAL EM TRÊS FRENTES',
+        'O Ministério Público abre auditoria simultânea em caixa, redes e contratos de marketing. Chegam ofícios, prints e uma caixa de documentos com etiqueta torta. A campanha descobre que "tudo ao mesmo tempo" também é uma estratégia institucional.',
         [
-            { lbl: 'COLABORAR INTEGRALMENTE (HON > 3)', req: { s: 'HONESTIDADE', v: 3 }, votes: -1, res: 'Verdade dita. Notícia dura.', scandal: -8 },
-            { lbl: 'ATACAR INSTITUIÇÕES (AMB > 4)', req: { s: 'AMBICAO', v: 4 }, votes: 1, res: 'Base radicalizou. Centro fugiu.', scandal: 10, opponentGain: { op_establishment: 2 } },
-            { lbl: 'CONTRATAR EXÉRCITO DE ADVOGADOS', votes: -4, res: 'Processo eterno, imagem pior.', fund: -4, opponentGain: { op_media: 2 }, requiresFundGte: 4, hidden: true },
-            { lbl: 'SOLICITAR PRAZO PARA DOCUMENTOS', votes: -2, res: 'Comprou dias. Imprensa impaciente.', scandal: 2 },
+            { lbl: 'ENTREGAR TUDO COM TESTEMUNHAS (HON > 3)', req: { s: 'HONESTIDADE', v: 3 }, votes: -1, res: 'A verdade aparece inteira; a manchete vem dura, mas menos tóxica.', scandal: -8 },
+            { lbl: 'ACUSAR INSTITUIÇÕES DE CERCO (AMB > 4)', req: { s: 'AMBICAO', v: 4 }, votes: 1, res: 'A base radicaliza, enquanto o centro procura a saída de emergência.', scandal: 10, opponentGain: { op_establishment: 2 } },
+            { lbl: 'MONTAR EXÉRCITO DE ADVOGADOS', votes: -4, res: 'O processo vira labirinto caro e a imagem sai pior na foto.', fund: -4, opponentGain: { op_media: 2 }, requiresFundGte: 4, hidden: true },
+            { lbl: 'PEDIR PRAZO PARA ORGANIZAR CAIXAS', votes: -2, res: 'Você compra dias; a imprensa vende impaciência em bloco especial.', scandal: 2 },
         ], { phase: ['mid', 'late'], minDay: 15, tags: ['scandal'], npc: 'journalist', difficulty: 'hard' }),
 
     ev('hard_factcheck_debate', 'FACT-CHECK AO VIVO NO DEBATE',
@@ -48,20 +48,20 @@ export const HARD_EVENTS = [
             { lbl: 'CULPAR HACKERS', votes: -5, res: 'Ninguém acreditou.', opponentGain: { op_media: 3 } },
         ], { phase: ['mid', 'late'], minDay: 19, tags: ['scandal'], npc: 'journalist', difficulty: 'hard' }),
 
-    ev('hard_greve_geral_assessores', 'GREVE GERAL DOS ASSESSORES',
-        'Equipe inteira para. Redes sociais, imprensa e logística congelam. Rival posta "bom dia" a cada hora.',
+    ev('hard_greve_geral_assessores', 'GREVE GERAL DO COMITÊ',
+        'A equipe inteira cruza os braços: redes sociais, imprensa, agenda e logística congelam no mesmo minuto. Um assessor deixa o computador aberto numa tela de reclamações salariais. O rival posta "bom dia" a cada hora, com crueldade organizada.',
         [
-            { lbl: 'RENEGociar URGENTE (MAN > 3)', req: { s: 'MANIPULACAO', v: 3 }, votes: 1, res: 'Volta parcial.', fund: -3 },
-            { lbl: 'OPERAR SOZINHO', votes: -4, res: 'Tweet com typo virou política externa.', opponentGain: { op_populist: 3, op_media: 2 } },
-            { lbl: 'DEMITIR TODOS E RECONTRATAR', votes: -3, res: 'Novatos com senha errada.', fund: -2, scandal: 8 },
+            { lbl: 'RENEGOCIAR NO MODO EMERGÊNCIA (MAN > 3)', req: { s: 'MANIPULACAO', v: 3 }, votes: 1, res: 'A volta é parcial, cara e cheia de olhares atravessados.', fund: -3 },
+            { lbl: 'OPERAR A CAMPANHA SOZINHO', votes: -4, res: 'Um tweet com typo vira incidente de política externa.', opponentGain: { op_populist: 3, op_media: 2 } },
+            { lbl: 'DEMITIR TODOS E RECONTRATAR', votes: -3, res: 'Novatos chegam com energia, senha errada e zero contexto.', fund: -2, scandal: 8 },
         ], { phase: ['mid', 'late'], minDay: 16, tags: ['campaign'], npc: 'crowd', difficulty: 'hard' }),
 
     ev('hard_entrevista_armadilha', 'ENTREVISTA-ARMADILHA',
         'Jornalista promete "conversa leve" e abre com 47 perguntas sobre contratos, promessas e aquele áudio de 2019.',
         [
-            { lbl: 'RESPONDER TUDO (INT > 4)', req: { s: 'INTELIGENCIA', v: 4 }, votes: 3, res: 'Sobreviveu por preparo.' },
-            { lbl: 'PERDER A PACIÊNCIA (AMB > 3)', req: { s: 'AMBICAO', v: 3 }, votes: -3, res: 'Tom agressivo clipado.', scandal: 10, opponentGain: { op_media: 2 } },
-            { lbl: 'SAIR NO MEIO', votes: -6, res: 'Cadeira vazia virou símbolo.', opponentGain: { op_establishment: 3, op_populist: 2 } },
+            { lbl: 'RESPONDER COM DOSSIÊ PRÓPRIO (INT > 4)', req: { s: 'INTELIGENCIA', v: 4 }, votes: 3, res: 'Você sobrevive ao preparo e deixa o jornalista sem atalho.' },
+            { lbl: 'PERDER A PACIÊNCIA NO BLOCO FINAL (AMB > 3)', req: { s: 'AMBICAO', v: 3 }, votes: -3, res: 'O tom agressivo vira clipe antes do intervalo acabar.', scandal: 10, opponentGain: { op_media: 2 } },
+            { lbl: 'ABANDONAR A CADEIRA', votes: -6, res: 'A cadeira vazia vira símbolo, sticker e capa de domingo.', opponentGain: { op_establishment: 3, op_populist: 2 } },
         ], { phase: ['mid', 'late'], minDay: 15, tags: ['media'], npc: 'journalist', difficulty: 'hard' }),
 
     ev('hard_coalizao_exige_cabeca', 'COALIZÃO EXIGE SUA CABEÇA',
@@ -72,20 +72,20 @@ export const HARD_EVENTS = [
             { lbl: 'MANDAR EMBORA ALIANÇA', votes: -4, res: 'Isolamento perigoso.', opponentGain: { op_establishment: 3 } },
         ], { phase: ['mid', 'late'], minDay: 20, tags: ['economy'], npc: 'crowd', difficulty: 'hard' }),
 
-    ev('hard_hack_redes', 'HACK NAS REDES OFICIAIS',
-        'Contas oficiais postam "desisto, beijos" por 17 minutos. Screenshots já são história nacional.',
+    ev('hard_hack_redes', 'DESISTO, BEIJOS NAS REDES',
+        'As contas oficiais postam "desisto, beijos" por 17 minutos, tempo suficiente para o país salvar print e fazer camiseta. A equipe de segurança digital culpa senha fraca, Wi-Fi de hotel e destino. O rival responde com coração partido.',
         [
-            { lbl: 'EXPLICAR COM HUMOR (CAR > 3)', req: { s: 'CARISMA', v: 3 }, votes: 1, res: 'Crise parcialmente controlada.' },
-            { lbl: 'PROCESSAR HACKERS', votes: -2, res: 'Investigação lenta, meme eterno.' },
-            { lbl: 'DESATIVAR TUDO', votes: -5, res: 'Silêncio suspeito.', opponentGain: { op_media: 3, op_populist: 2 } },
+            { lbl: 'EXPLICAR COM HUMOR CONTROLADO (CAR > 3)', req: { s: 'CARISMA', v: 3 }, votes: 1, res: 'A crise fica parcialmente domada, embora o print siga livre.' },
+            { lbl: 'PROCESSAR OS HACKERS INVISÍVEIS', votes: -2, res: 'A investigação anda lenta e o meme compra imóvel.' },
+            { lbl: 'DESATIVAR TODAS AS CONTAS', votes: -5, res: 'O silêncio parece suspeito e deixa rivais no palco digital.', opponentGain: { op_media: 3, op_populist: 2 } },
         ], { phase: ['mid', 'late'], minDay: 17, tags: ['media'], npc: 'journalist', difficulty: 'hard' }),
 
     ev('hard_pesquisa_fake_vira_real', 'FAKE VIRA REAL',
         'Pesquisa falsa que você divulgou sem querer é confirmada por instituto independente. Ironia não salva.',
         [
-            { lbl: 'ASSUMIR ERRO (HON > 3)', req: { s: 'HONESTIDADE', v: 3 }, votes: -2, res: 'Honesto e abalado.', scandal: -5 },
-            { lbl: 'DIZER QUE SEMPRE SOUBE (MAN > 4)', req: { s: 'MANIPULACAO', v: 4 }, votes: -4, res: 'Ninguém acreditou.', scandal: 12, opponentGain: { op_media: 2 } },
-            { lbl: 'CULPAR ASSESSOR', votes: -3, res: 'Assessor deu entrevista reveladora.', opponentGain: { op_establishment: 2 } },
+            { lbl: 'ASSUMIR O ERRO NO AR (HON > 3)', req: { s: 'HONESTIDADE', v: 3 }, votes: -2, res: 'Honesto, abalado e pelo menos menos inflamável.', scandal: -5 },
+            { lbl: 'DIZER QUE SEMPRE TEVE O DADO (MAN > 4)', req: { s: 'MANIPULACAO', v: 4 }, votes: -4, res: 'A desculpa cai antes do primeiro comentarista respirar.', scandal: 12, opponentGain: { op_media: 2 } },
+            { lbl: 'CULPAR O ASSESSOR DA PESQUISA', votes: -3, res: 'O assessor dá entrevista reveladora e abre uma pasta nova.', opponentGain: { op_establishment: 2 } },
         ], { phase: ['mid', 'late'], minDay: 18, tags: ['campaign'], npc: 'journalist', difficulty: 'hard' }),
 
     ev('hard_rival_uniao', 'RIVAIS UNEM ATAQUE',
@@ -93,15 +93,15 @@ export const HARD_EVENTS = [
         [
             { lbl: 'RESPONDER COM DADOS (INT > 4)', req: { s: 'INTELIGENCIA', v: 4 }, votes: 2, res: 'Contra-ataque técnico.', vsRival: true },
             { lbl: 'ATACAR OS DOIS (AMB > 4)', req: { s: 'AMBICAO', v: 4 }, votes: 1, res: 'Guerra tripla.', scandal: 10, vsRival: true },
-            { lbl: 'IGNORAR', votes: -5, res: 'Slides viralizaram sem resposta.', opponentGain: { op_establishment: 3, op_populist: 3 } },
+            { lbl: 'IGNORAR OS SLIDES HOSTIS', votes: -5, res: 'Slides viralizaram sem resposta.', opponentGain: { op_establishment: 3, op_populist: 3 } },
         ], { phase: ['mid', 'late'], minDay: 21, tags: ['rival'], npc: 'rival', vsRival: true, difficulty: 'hard' }),
 
     ev('hard_microfone_hot', 'HOT MIC NACIONAL',
         'Microfone aberto captura você dizendo "depois a gente explica isso" sobre proposta de imposto. Áudio em loop.',
         [
-            { lbl: 'EXPLICAR CONTEXTO (INT > 3)', req: { s: 'INTELIGENCIA', v: 3 }, votes: 0, res: 'Metade convenceu.' },
-            { lbl: 'DIZER QUE É MONTAGEM', votes: -4, res: 'Perícia confirmou voz.', scandal: 12, opponentGain: { op_media: 3 } },
-            { lbl: 'PEDIR DESCULPAS', votes: -2, res: 'Sincero e fraco.', scandal: -3 },
+            { lbl: 'EXPLICAR O CONTEXTO FISCAL (INT > 3)', req: { s: 'INTELIGENCIA', v: 3 }, votes: 0, res: 'Metade se convence; a outra metade prefere o áudio em loop.' },
+            { lbl: 'ALEGAR MONTAGEM DE VOZ', votes: -4, res: 'A perícia confirma timbre, pausa e suspiro.', scandal: 12, opponentGain: { op_media: 3 } },
+            { lbl: 'PEDIR DESCULPAS SEM ADJETIVO', votes: -2, res: 'Sincero, fraco e ainda assim melhor que negar física sonora.', scandal: -3 },
         ], { phase: ['mid', 'late'], minDay: 16, tags: ['media'], npc: 'journalist', difficulty: 'hard' }),
 
     ev('hard_protesto_bloqueio', 'PROTESTO BLOQUEIA COMÍCIO',
@@ -121,12 +121,12 @@ export const HARD_EVENTS = [
             { lbl: 'SOLICITAR PERÍCIA INDEPENDENTE', votes: -1, res: 'Processo lento, pânico contido.', scandal: 2 },
         ], { phase: ['mid', 'late'], minDay: 22, tags: ['scandal', 'recovery'], npc: 'journalist', difficulty: 'hard' }),
 
-    ev('hard_ia_contradiz', 'IA CONTRADIZ SEU DISCURSO',
-        'Assessor lança bot de campanha que responde eleitores. Bot contradiz suas promessas oficiais em 200 threads.',
+    ev('hard_ia_contradiz', 'BOT DE CAMPANHA TE DESMENTE',
+        'Um assessor lança um bot para responder eleitores e o bot contradiz suas promessas oficiais em 200 threads. Em uma delas, chama sua principal proposta de "otimista demais para a realidade". O comitê discute se demitir IA conta como corte de custos.',
         [
-            { lbl: 'DESLIGAR BOT IMEDIATAMENTE', votes: -2, res: 'Caos contido tarde.', scandal: 5 },
-            { lbl: 'DIZER QUE BOT É INDEPENDENTE', votes: -5, res: 'Ninguém comprou.', opponentGain: { op_media: 3 } },
-            { lbl: 'VIRAR PIADA (CAR > 4)', req: { s: 'CARISMA', v: 4 }, votes: 2, res: 'Bot virou mascote involuntário.' },
+            { lbl: 'DESLIGAR BOT NA TOMADA', votes: -2, res: 'O caos é contido tarde, com prints suficientes para museu.', scandal: 5 },
+            { lbl: 'DIZER QUE O BOT É AUTÔNOMO', votes: -5, res: 'Ninguém compra a independência de um robô com logo seu.', opponentGain: { op_media: 3 } },
+            { lbl: 'TRANSFORMAR O BOT EM PIADA (CAR > 4)', req: { s: 'CARISMA', v: 4 }, votes: 2, res: 'A máquina vira mascote involuntário e para de opinar.' },
         ], { phase: ['mid', 'late'], minDay: 15, tags: ['media'], npc: 'journalist', difficulty: 'hard' }),
 
     ev('hard_doador_preso', 'DOADOR PRESO EM CANAL DE TV',
@@ -141,8 +141,8 @@ export const HARD_EVENTS = [
         'Parente próximo envolvido em confusão financeira. Imprensa pergunta se "valores familiares" incluem planilhas.',
         [
             { lbl: 'DISTANCIAR PUBLICAMENTE', votes: -1, res: 'Duro e necessário.', scandal: -5 },
-            { lbl: 'DEFENDER FAMÍLIA (MAN > 3)', req: { s: 'MANIPULACAO', v: 3 }, votes: -3, res: 'Associação persistiu.', scandal: 10, opponentGain: { op_media: 2 } },
-            { lbl: 'NÃO COMENTAR', votes: -5, res: 'Silêncio condenou.', opponentGain: { op_establishment: 2, op_populist: 2 } },
+            { lbl: 'DEFENDER A FAMÍLIA NO GRITO (MAN > 3)', req: { s: 'MANIPULACAO', v: 3 }, votes: -3, res: 'A associação permanece grudada ao sobrenome.', scandal: 10, opponentGain: { op_media: 2 } },
+            { lbl: 'NÃO COMENTAR O PARENTE', votes: -5, res: 'O silêncio condena por legenda, enquadramento e repetição.', opponentGain: { op_establishment: 2, op_populist: 2 } },
         ], { phase: ['mid', 'late'], minDay: 18, tags: ['scandal'], npc: 'journalist', difficulty: 'hard' }),
 
     ev('hard_debate_killer', 'PERGUNTA MATADORA NO DEBATE',
@@ -185,17 +185,17 @@ export const HARD_EVENTS = [
     ev('hard_live_treta', 'LIVE COM CONVIDADO HOSTIL',
         'Podcast convida você e, sem avisar, coloca comentarista que leu todos os seus tweets de 2014.',
         [
-            { lbl: 'DEBATER COM CALMA (INT > 4)', req: { s: 'INTELIGENCIA', v: 4 }, votes: 2, res: 'Sobreviveu ao arquivo.' },
-            { lbl: 'SAIR DA LIVE', votes: -5, res: 'Tela vazia viralizou.', opponentGain: { op_media: 3 } },
-            { lbl: 'ATACAR CONVIDADO (AMB > 3)', req: { s: 'AMBICAO', v: 3 }, votes: -3, res: 'Tom agressivo clipado.', scandal: 10 },
+            { lbl: 'DEBATER COM CALMA CIRÚRGICA (INT > 4)', req: { s: 'INTELIGENCIA', v: 4 }, votes: 2, res: 'Você sobrevive ao arquivo e ainda corrige uma data.' },
+            { lbl: 'ABANDONAR A LIVE', votes: -5, res: 'A tela vazia viraliza com moldura de covardia.', opponentGain: { op_media: 3 } },
+            { lbl: 'PARTIR PARA CIMA DO CONVIDADO (AMB > 3)', req: { s: 'AMBICAO', v: 3 }, votes: -3, res: 'O ataque verbal vira clipe hostil com legenda perfeita.', scandal: 10 },
         ], { phase: ['mid', 'late'], minDay: 17, tags: ['media'], npc: 'journalist', difficulty: 'hard' }),
 
-    ev('hard_caixa_zero', 'CAIXA ZERADA',
-        'Contador informa: caixa zerada em 48 horas sem aporte. Bancos não atendem ligação.',
+    ev('hard_caixa_zero', 'CAIXA ZERADA EM 48 HORAS',
+        'O contador informa que a campanha zera em 48 horas sem aporte novo. Bancos não atendem, doadores visualizam e não respondem, e o jingle caro ainda está pela metade. A planilha parece um eletrocardiograma cansado.',
         [
-            { lbl: 'PIX EMERGENCIAL', votes: 0, res: 'Base respondeu pouco.', fund: 2 },
-            { lbl: 'VENDER AGENDA DE COMÍCIOS', votes: -3, res: 'Rivais preencheram ruas.', opponentGain: { op_establishment: 3, op_populist: 2 } },
-            { lbl: 'EMPRÉSTIMO DE ÚLTIMA HORA', votes: 1, res: 'Salvo com juros de campanha.', fund: 3, scandal: 12, setFlag: 'caixa_zero' },
+            { lbl: 'ABRIR PIX EMERGENCIAL', votes: 0, res: 'A base responde pouco, mas responde com coração nos centavos.', fund: 2 },
+            { lbl: 'VENDER AGENDA DE COMÍCIOS', votes: -3, res: 'Os rivais preenchem as ruas que você deixou sem som.', opponentGain: { op_establishment: 3, op_populist: 2 } },
+            { lbl: 'ACEITAR EMPRÉSTIMO DE ÚLTIMA HORA', votes: 1, res: 'A campanha se salva com juros, suspeita e assinatura tremida.', fund: 3, scandal: 12, setFlag: 'caixa_zero' },
         ], { phase: ['mid', 'late'], minDay: 22, tags: ['economy'], npc: 'crowd', difficulty: 'hard' }),
 
     ev('hard_ultimo_dossie_rival', 'DOSSIÊ SECRETO DO RIVAL',
@@ -207,12 +207,12 @@ export const HARD_EVENTS = [
             { lbl: 'CONSULTAR ADVOCACIA DA CAMPANHA', votes: -2, res: 'Legalismo venceu o instinto.', scandal: 1 },
         ], { phase: ['mid', 'late'], minDay: 23, tags: ['rival'], npc: 'rival', vsRival: true, difficulty: 'hard' }),
 
-    ev('hard_todo_mundo_deserta', 'EVERYBODY DESERTA',
-        'Em 24 horas: um aliado, um influencer e um economista renomado abandonam barco publicamente.',
+    ev('hard_todo_mundo_deserta', 'DEBANDADA EM TRÊS ATOS',
+        'Em 24 horas, um aliado, um influencer e um economista renomado abandonam o barco publicamente. Cada saída vem com carta aberta, vídeo vertical e frase sobre consciência. O comitê troca a palavra crise por hemorragia sem consultar médico.',
         [
-            { lbl: 'DISCURSO DE UNIDADE (CAR > 4)', req: { s: 'CARISMA', v: 4 }, votes: 2, res: 'Estancou hemorragia parcial.' },
-            { lbl: 'ATACAR DESERTORES (AMB > 4)', req: { s: 'AMBICAO', v: 4 }, votes: -2, res: 'Tom vingativo.', scandal: 10, opponentGain: { op_media: 2 } },
-            { lbl: 'SUMIR DA AGENDA', votes: -6, res: 'Vácuo preenchido pelos rivais.', opponentGain: { op_establishment: 3, op_populist: 3, op_media: 2 } },
+            { lbl: 'FAZER DISCURSO DE UNIDADE (CAR > 4)', req: { s: 'CARISMA', v: 4 }, votes: 2, res: 'A fala estanca parte da hemorragia e evita nova carta aberta.' },
+            { lbl: 'BATER NOS DESERTORES (AMB > 4)', req: { s: 'AMBICAO', v: 4 }, votes: -2, res: 'A vingança verbal anima a base e assusta quem ainda estava em cima do muro.', scandal: 10, opponentGain: { op_media: 2 } },
+            { lbl: 'SUMIR DA AGENDA PÚBLICA', votes: -6, res: 'O vácuo é preenchido por rivais, analistas e boatos competentes.', opponentGain: { op_establishment: 3, op_populist: 3, op_media: 2 } },
         ], { phase: ['mid', 'late'], minDay: 25, tags: ['campaign'], npc: 'crowd', difficulty: 'hard' }),
 
     ev('hard_recontagem_midia', 'RECONTAGEM MIDIÁTICA',
@@ -220,6 +220,6 @@ export const HARD_EVENTS = [
         [
             { lbl: 'ACEITAR E APRESENTAR PLANO (INT > 4)', req: { s: 'INTELIGENCIA', v: 4 }, votes: 2, res: 'Adulto na sala, tarde demais.' },
             { lbl: 'ATACAR CANAL (MAN > 3)', req: { s: 'MANIPULACAO', v: 3 }, votes: -3, res: 'Perseguição midiática?', scandal: 10, opponentGain: { op_media: 3 } },
-            { lbl: 'IGNORAR', votes: -5, res: 'Gráfico virou meme nacional.', opponentGain: { op_establishment: 2, op_populist: 2 } },
+            { lbl: 'IGNORAR A RECONTAGEM NA TV', votes: -5, res: 'Gráfico virou meme nacional.', opponentGain: { op_establishment: 2, op_populist: 2 } },
         ], { phase: ['mid', 'late'], minDay: 20, tags: ['promise'], npc: 'journalist', difficulty: 'hard' }),
 ];

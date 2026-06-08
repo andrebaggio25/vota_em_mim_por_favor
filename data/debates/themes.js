@@ -75,6 +75,37 @@ export const DEBATE_THEMES = {
                     },
                 ],
             },
+            {
+                rounds: [
+                    {
+                        label: 'ABERTURA',
+                        prompt: 'Morador mostra conta de água com tarifa social negada. O que você responde?',
+                        choices: [
+                            { lbl: 'Revisar critério de tarifa social com prazo', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Técnico e direto.' },
+                            { lbl: 'Assumir burocracia e simplificar cadastro', stat: 'HONESTIDADE', req: 0, score: 1, risk: false, res: 'Honesto.' },
+                            { lbl: 'Dizer que água é privilégio', stat: 'AMBICAO', req: 0, score: -2, risk: true, res: 'Plateia hostil.', scandal: 8 },
+                        ],
+                    },
+                    {
+                        label: 'RÉPLICA',
+                        prompt: 'Rival exibe foto de esgoto a céu aberto ao lado do seu comitê.',
+                        choices: [
+                            { lbl: 'Mostrar mutirão agendado e verba federal', stat: 'INTELIGENCIA', req: 2, score: 3, risk: false, res: 'Resposta rápida.' },
+                            { lbl: 'Assumir e convocar voluntários', stat: 'HONESTIDADE', req: 0, score: 2, risk: false, res: 'Humildade.' },
+                            { lbl: 'Culpar equipe de campanha', stat: 'MANIPULACAO', req: 0, score: -1, risk: true, res: 'Equipe revoltada.', scandal: 5 },
+                        ],
+                    },
+                    {
+                        label: 'FECHAMENTO',
+                        prompt: 'Compromisso final para quem ainda usa balde no quintal.',
+                        choices: [
+                            { lbl: 'Meta de universalização com data pública', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Mensurável.' },
+                            { lbl: 'Parceria com prefeituras e transparência', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Institucional.' },
+                            { lbl: 'Balde também é tradição cultural', stat: 'CARISMA', req: 0, score: -2, risk: true, res: 'Engenheiros indignados.', scandal: 7 },
+                        ],
+                    },
+                ],
+            },
         ],
     },
     nacional_economy: {
@@ -207,6 +238,39 @@ export const DEBATE_THEMES = {
                 ],
             },
         ],
+        variantSets: [
+            {
+                rounds: [
+                    {
+                        label: 'ABERTURA',
+                        prompt: 'Moderador: "Em uma frase, por que você e não o finalista?"',
+                        choices: [
+                            { lbl: 'Listar entrega verificável do mandato', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Objetivo.', runoffBonus: 2 },
+                            { lbl: 'Falar direto com eleitor indeciso', stat: 'HONESTIDADE', req: 2, score: 2, risk: false, res: 'Tom sóbrio.', runoffBonus: 1 },
+                            { lbl: 'Atacar família do finalista', stat: 'AMBICAO', req: 0, score: -2, risk: true, res: 'Baixaria.', scandal: 10, runoffBonus: 0 },
+                        ],
+                    },
+                    {
+                        label: 'RÉPLICA',
+                        prompt: 'Finalista exibe print antigo seu fora de contexto. Chat explode.',
+                        choices: [
+                            { lbl: 'Contextualizar com data e proposta atual', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Recuperou fio.', runoffBonus: 2 },
+                            { lbl: 'Assumir erro e pedir julgamento pelo plano', stat: 'HONESTIDADE', req: 0, score: 2, risk: false, res: 'Maturidade.', runoffBonus: 1 },
+                            { lbl: 'Revender print do rival sem checar', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Guerra suja.', scandal: 9, runoffBonus: 0 },
+                        ],
+                    },
+                    {
+                        label: 'FECHAMENTO',
+                        prompt: 'Últimos 15 segundos. Câmera no seu rosto.',
+                        choices: [
+                            { lbl: 'Pedir voto com proposta em uma frase', stat: 'INTELIGENCIA', req: 2, score: 3, risk: false, res: 'Claro.', runoffBonus: 3 },
+                            { lbl: 'Agradecer equipe e família', stat: 'HONESTIDADE', req: 2, score: 2, risk: false, res: 'Humano.', runoffBonus: 2 },
+                            { lbl: 'Fazer careta para câmera', stat: 'CARISMA', req: 0, score: -1, risk: true, res: 'Meme negativo.', scandal: 6, runoffBonus: 0 },
+                        ],
+                    },
+                ],
+            },
+        ],
     },
     health_default: {
         themeLabel: 'SAÚDE PÚBLICA',
@@ -216,8 +280,8 @@ export const DEBATE_THEMES = {
                 label: 'ABERTURA',
                 prompt: 'Moderador: "Quanto custa seu plano de saúde e de onde vem o dinheiro?"',
                 choices: [
-                    { lbl: 'Detalhar fontes: SUS, convênio e emendas', stat: 'INTELIGENCIA', req: 2, score: 3, risk: false, res: 'Planilha convincente.' },
-                    { lbl: 'Contar caso real de fila que você visitou', stat: 'CARISMA', req: 2, score: 3, risk: false, res: 'História humana na TV.' },
+                    { lbl: 'Detalhar fontes: SUS, convênio e emendas', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Planilha convincente.' },
+                    { lbl: 'Contar caso real de fila que você visitou', stat: 'CARISMA', req: 2, score: 2, risk: false, res: 'História humana na TV.' },
                     { lbl: 'Responder "saúde não tem preço"', stat: 'CARISMA', req: 0, score: 0, risk: true, res: 'Frase bonita, zero número.', scandal: 3 },
                 ],
             },
@@ -234,7 +298,7 @@ export const DEBATE_THEMES = {
                 label: 'FECHAMENTO',
                 prompt: '30 segundos finais para quem espera consulta há meses.',
                 choices: [
-                    { lbl: 'Meta de tempo máximo de espera por especialidade', stat: 'INTELIGENCIA', req: 0, score: 2, risk: false, res: 'Sério e mensurável.' },
+                    { lbl: 'Meta de tempo máximo de espera por especialidade', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Sério e mensurável.' },
                     { lbl: 'Agradecer enfermeiros e prometer valorização', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Plateia de jaleco aplaude.' },
                     { lbl: 'Piada sobre plano de saúde de político', stat: 'CARISMA', req: 0, score: -1, risk: true, res: 'Tom inadequado.', scandal: 6 },
                 ],
@@ -268,6 +332,37 @@ export const DEBATE_THEMES = {
                             { lbl: 'Meta de prazo máximo por especialidade', stat: 'INTELIGENCIA', req: 0, score: 2, risk: false, res: 'Objetivo.' },
                             { lbl: 'Valorização salarial e condições', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Plateia de jaleco aplaude.' },
                             { lbl: 'Remédio genérico resolve tudo', stat: 'CARISMA', req: 0, score: -2, risk: true, res: 'Insensível.', scandal: 9 },
+                        ],
+                    },
+                ],
+            },
+            {
+                rounds: [
+                    {
+                        label: 'ABERTURA',
+                        prompt: 'Farmácia popular sem remédio na prateleira. O que você faz na primeira semana?',
+                        choices: [
+                            { lbl: 'Auditoria de estoque + reposição emergencial', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Resposta de gestão.' },
+                            { lbl: 'Assumir falha logística e pedir prazo', stat: 'HONESTIDADE', req: 0, score: 1, risk: false, res: 'Honesto, pouco brilhante.' },
+                            { lbl: 'Culpar indústria farmacêutica sem dado', stat: 'MANIPULACAO', req: 0, score: -1, risk: true, res: 'Lobby reagiu ao vivo.', scandal: 5 },
+                        ],
+                    },
+                    {
+                        label: 'RÉPLICA',
+                        prompt: 'Rival mostra vídeo seu dizendo que "SUS não precisa de reforma".',
+                        choices: [
+                            { lbl: 'Esclarecer que falou de reforma administrativa', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Contexto ajudou.' },
+                            { lbl: 'Assumir frase infeliz e corrigir', stat: 'HONESTIDADE', req: 0, score: 2, risk: false, res: 'Recuperou credibilidade.' },
+                            { lbl: 'Negar que foi você', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Perícia de voz confirmou.', scandal: 8 },
+                        ],
+                    },
+                    {
+                        label: 'FECHAMENTO',
+                        prompt: 'Mensagem para mãe que espera cirurgia do filho há oito meses.',
+                        choices: [
+                            { lbl: 'Meta de fila cirúrgica com indicador público', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Concreto.' },
+                            { lbl: 'Ampliar mutirão de especialistas', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Compromisso claro.' },
+                            { lbl: 'Rezar antes de responder', stat: 'CARISMA', req: 0, score: -2, risk: true, res: 'Tom inadequado.', scandal: 7 },
                         ],
                     },
                 ],
@@ -316,8 +411,8 @@ export const DEBATE_THEMES = {
                 label: 'ABERTURA',
                 prompt: 'Como melhorar ensino sem fechar escola por falta de verba?',
                 choices: [
-                    { lbl: 'Priorizar salário de professor e formação', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Plateia de docentes aplaude.' },
-                    { lbl: 'Detalhar meta de alfabetização com prazo', stat: 'INTELIGENCIA', req: 2, score: 3, risk: false, res: 'Claro e mensurável.' },
+                    { lbl: 'Priorizar salário de professor e formação', stat: 'HONESTIDADE', req: 2, score: 2, risk: false, res: 'Plateia de docentes aplaude.' },
+                    { lbl: 'Detalhar meta de alfabetização com prazo', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Claro e mensurável.' },
                     { lbl: 'Proibir celular e encerrar debate', stat: 'AMBICAO', req: 0, score: -1, risk: true, res: 'Jovens revoltados.', scandal: 5 },
                 ],
             },
@@ -368,6 +463,37 @@ export const DEBATE_THEMES = {
                             { lbl: 'Meta de infraestrutura com data', stat: 'INTELIGENCIA', req: 0, score: 2, risk: false, res: 'Objetivo.' },
                             { lbl: 'Abraçar estudante convidado', stat: 'CARISMA', req: 2, score: 3, risk: false, res: 'Emocional.' },
                             { lbl: 'Dizer que corredor "também é sala"', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Meme negativo.', scandal: 8 },
+                        ],
+                    },
+                ],
+            },
+            {
+                rounds: [
+                    {
+                        label: 'ABERTURA',
+                        prompt: 'Pais perguntam por que filho não tem material escolar na segunda semana.',
+                        choices: [
+                            { lbl: 'Garantir kit com prazo e auditoria de compra', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Gestão visível.' },
+                            { lbl: 'Reconhecer atraso e priorizar escolas públicas', stat: 'HONESTIDADE', req: 0, score: 1, risk: false, res: 'Transparente.' },
+                            { lbl: 'Culpar secretaria estadual', stat: 'MANIPULACAO', req: 0, score: 0, risk: false, res: 'Clássico cansado.' },
+                        ],
+                    },
+                    {
+                        label: 'RÉPLICA',
+                        prompt: 'Rival mostra nota baixa sua em prova simulada de história.',
+                        choices: [
+                            { lbl: 'Separar pessoa de proposta e citar plano atual', stat: 'INTELIGENCIA', req: 2, score: 3, risk: false, res: 'Recuperou.' },
+                            { lbl: 'Assumir que estudou pouco na época', stat: 'HONESTIDADE', req: 0, score: 2, risk: false, res: 'Raro e humano.' },
+                            { lbl: 'Dizer que prova foi sabotada', stat: 'AMBICAO', req: 0, score: -2, risk: true, res: 'Ridículo.', scandal: 7 },
+                        ],
+                    },
+                    {
+                        label: 'FECHAMENTO',
+                        prompt: 'Mensagem para professor que compra giz com dinheiro próprio.',
+                        choices: [
+                            { lbl: 'Reajuste + verba para material', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Plateia aplaude.' },
+                            { lbl: 'Fundo permanente para infraestrutura', stat: 'INTELIGENCIA', req: 0, score: 2, risk: false, res: 'Objetivo.' },
+                            { lbl: 'Professor herói não precisa de salário', stat: 'CARISMA', req: 0, score: -2, risk: true, res: 'Tom ofensivo.', scandal: 8 },
                         ],
                     },
                 ],
@@ -581,8 +707,8 @@ export const DEBATE_THEMES = {
                 label: 'ABERTURA',
                 prompt: 'Como reduzir violência em um ano sem militarizar escola?',
                 choices: [
-                    { lbl: 'Apresentar meta com dados da polícia e investimento', stat: 'INTELIGENCIA', req: 3, score: 4, risk: false, res: 'Único com planilha de indicadores.' },
-                    { lbl: 'Falar com família de vítima que te procurou', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Tom humano e respeitoso.' },
+                    { lbl: 'Apresentar meta com dados da polícia e investimento', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Único com planilha de indicadores.' },
+                    { lbl: 'Falar com família de vítima que te procurou', stat: 'HONESTIDADE', req: 2, score: 2, risk: false, res: 'Tom humano e respeitoso.' },
                     { lbl: 'Prometer "pena máxima sempre"', stat: 'AMBICAO', req: 0, score: 0, risk: true, res: 'Juristas e juízes rebatem ao vivo.', scandal: 5 },
                 ],
             },
@@ -599,7 +725,7 @@ export const DEBATE_THEMES = {
                 label: 'FECHAMENTO',
                 prompt: 'Mensagem para pais que têm medo de deixar filho ir à escola.',
                 choices: [
-                    { lbl: 'Iluminação, transporte e mediação comunitária', stat: 'INTELIGENCIA', req: 0, score: 2, res: 'Pacote pragmático.' },
+                    { lbl: 'Iluminação, transporte e mediação comunitária', stat: 'INTELIGENCIA', req: 2, score: 2, res: 'Pacote pragmático.' },
                     { lbl: 'Prometer ouvir conselhos comunitários antes de agir', stat: 'HONESTIDADE', req: 2, score: 3, res: 'Tom conciliador.' },
                     { lbl: 'Distribuir cartão "cidade segura" vazio', stat: 'MANIPULACAO', req: 0, score: -1, risk: true, res: 'Símbolo sem conteúdo.', scandal: 6 },
                 ],
@@ -633,6 +759,37 @@ export const DEBATE_THEMES = {
                             { lbl: 'Iluminação + patrulha comunitária', stat: 'INTELIGENCIA', req: 0, score: 2, risk: false, res: 'Pragmático.' },
                             { lbl: 'Prometer diálogo sem militarizar', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Credível.' },
                             { lbl: 'Distribuir cartão vazio de "cidade segura"', stat: 'MANIPULACAO', req: 0, score: -1, risk: true, res: 'Símbolo vazio.', scandal: 6 },
+                        ],
+                    },
+                ],
+            },
+            {
+                rounds: [
+                    {
+                        label: 'ABERTURA',
+                        prompt: 'Moderador exige número: quantos homicídios caíram no último ano?',
+                        choices: [
+                            { lbl: 'Citar dado oficial e fonte', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Único com número.' },
+                            { lbl: 'Reconhecer que dado ainda é alto', stat: 'HONESTIDADE', req: 0, score: 1, risk: false, res: 'Sóbrio.' },
+                            { lbl: 'Dizer que estatística é invenção', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Instituto rebateu na hora.', scandal: 9 },
+                        ],
+                    },
+                    {
+                        label: 'RÉPLICA',
+                        prompt: 'Rival projeta mapa de tiroteios em bairro que você visitou ontem.',
+                        choices: [
+                            { lbl: 'Detalhar plano de inteligência e prevenção', stat: 'INTELIGENCIA', req: 2, score: 3, risk: false, res: 'Pacote técnico.' },
+                            { lbl: 'Ouvir liderança comunitária da plateia', stat: 'HONESTIDADE', req: 2, score: 2, risk: false, res: 'Tom conciliador.' },
+                            { lbl: 'Culpar imprensa sensacionalista', stat: 'AMBICAO', req: 0, score: -1, risk: true, res: 'Jornalistas revoltados.', scandal: 6 },
+                        ],
+                    },
+                    {
+                        label: 'FECHAMENTO',
+                        prompt: 'Frase para comerciante que fecha loja às 17h por medo.',
+                        choices: [
+                            { lbl: 'Iluminação + ronda comunitária + câmeras com auditoria', stat: 'INTELIGENCIA', req: 0, score: 2, risk: false, res: 'Pragmático.' },
+                            { lbl: 'Prometer diálogo antes de repressão', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Credível.' },
+                            { lbl: 'Distribuir alarme falso com logo', stat: 'MANIPULACAO', req: 0, score: -1, risk: true, res: 'Marketing vazio.', scandal: 5 },
                         ],
                     },
                 ],
@@ -672,6 +829,39 @@ export const DEBATE_THEMES = {
                 ],
             },
         ],
+        variantSets: [
+            {
+                rounds: [
+                    {
+                        label: 'ABERTURA',
+                        prompt: 'Print falso mostra você prometendo "salário de R$ 10 mil para todos".',
+                        choices: [
+                            { lbl: 'Explicar verificação de print e pedir perícia', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Técnico.' },
+                            { lbl: 'Mandar áudio curto de desmentida', stat: 'CARISMA', req: 2, score: 2, risk: false, res: 'Humano.' },
+                            { lbl: 'Dizer que print é arte', stat: 'AMBICAO', req: 0, score: -2, risk: true, res: 'Arrogância.', scandal: 8 },
+                        ],
+                    },
+                    {
+                        label: 'RÉPLICA',
+                        prompt: 'Rival encaminha áudio seu fora de contexto para grupo de 2 mil pessoas.',
+                        choices: [
+                            { lbl: 'Mostrar áudio completo com timestamp', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Contexto salvou.' },
+                            { lbl: 'Assumir tom infeliz e pedir desculpa', stat: 'HONESTIDADE', req: 0, score: 2, risk: false, res: 'Contido.' },
+                            { lbl: 'Atacar tia do Zap', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Família revoltada.', scandal: 7 },
+                        ],
+                    },
+                    {
+                        label: 'FECHAMENTO',
+                        prompt: 'Mensagem para quem reposta fake sem ler.',
+                        choices: [
+                            { lbl: 'Canal oficial de checagem', stat: 'HONESTIDADE', req: 0, score: 2, risk: false, res: 'Proposta.' },
+                            { lbl: 'Explicar como checar áudio em 30s', stat: 'INTELIGENCIA', req: 2, score: 3, risk: false, res: 'Didático.' },
+                            { lbl: 'Banir WhatsApp', stat: 'AMBICAO', req: 0, score: -1, risk: true, res: 'Impossível.', scandal: 5 },
+                        ],
+                    },
+                ],
+            },
+        ],
     },
     obra_inaugurada: {
         themeLabel: 'OBRA INAUGURADA',
@@ -703,7 +893,40 @@ export const DEBATE_THEMES = {
                     { lbl: 'Auditoria cidadã com prazo', stat: 'HONESTIDADE', req: 2, score: 3, res: 'Credível.' },
                     { lbl: 'Live mensal de obras', stat: 'CARISMA', req: 2, score: 2, res: 'Transparência show.' },
                     { lbl: 'Checklist público antes de fita', stat: 'HONESTIDADE', req: 0, score: 2, res: 'Proposta simples.' },
-                    { lbl: 'Inaugurar só com laudo', stat: 'INTELIGENCIA', req: 3, score: 4, res: 'Técnico e forte.' },
+                    { lbl: 'Inaugurar só com laudo', stat: 'INTELIGENCIA', req: 3, score: 3, res: 'Técnico e forte.' },
+                ],
+            },
+        ],
+        variantSets: [
+            {
+                rounds: [
+                    {
+                        label: 'ABERTURA',
+                        prompt: 'Rival inaugura ponte com trinca visível. Você prometeu duas pontes.',
+                        choices: [
+                            { lbl: 'Mostrar cronograma e fiscalização', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Planilha.' },
+                            { lbl: 'Parabenizar e propor auditoria conjunta', stat: 'HONESTIDADE', req: 2, score: 2, risk: false, res: 'Institucional.' },
+                            { lbl: 'Dizer que trinca é "textura"', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Engenheiros indignados.', scandal: 7 },
+                        ],
+                    },
+                    {
+                        label: 'RÉPLICA',
+                        prompt: 'Drone mostra obra sua parada há seis meses com tapume caído.',
+                        choices: [
+                            { lbl: 'Detalhar licitação e novo prazo', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Técnico.' },
+                            { lbl: 'Assumir atraso e priorizar retomada', stat: 'HONESTIDADE', req: 0, score: 2, risk: false, res: 'Honesto.' },
+                            { lbl: 'Culpar drone por ângulo errado', stat: 'AMBICAO', req: 0, score: -1, risk: true, res: 'Fraco.', scandal: 5 },
+                        ],
+                    },
+                    {
+                        label: 'FECHAMENTO',
+                        prompt: 'Compromisso para evitar fita em obra inacabada.',
+                        choices: [
+                            { lbl: 'Checklist público antes de inauguração', stat: 'HONESTIDADE', req: 0, score: 2, risk: false, res: 'Simples.' },
+                            { lbl: 'Auditoria cidadã com prazo', stat: 'INTELIGENCIA', req: 2, score: 3, risk: false, res: 'Crível.' },
+                            { lbl: 'Inaugurar com fita mesmo assim', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Escândalo.', scandal: 8 },
+                        ],
+                    },
                 ],
             },
         ],
@@ -742,14 +965,48 @@ export const DEBATE_THEMES = {
                 ],
             },
         ],
+        variantSets: [
+            {
+                rounds: [
+                    {
+                        label: 'ABERTURA',
+                        prompt: 'Sobrinho aparece em live oficial sem credencial. O que você faz?',
+                        choices: [
+                            { lbl: 'Retirar da live e revisar credenciamento', stat: 'HONESTIDADE', req: 2, score: 2, risk: false, res: 'Correção rápida.' },
+                            { lbl: 'Explicar que é voluntário sem função pública', stat: 'INTELIGENCIA', req: 0, score: 1, risk: false, res: 'Contido.' },
+                            { lbl: 'Dizer que família é privada', stat: 'AMBICAO', req: 0, score: -1, risk: true, res: 'Desconfiança.', scandal: 5 },
+                        ],
+                    },
+                    {
+                        label: 'RÉPLICA',
+                        prompt: 'Rival pergunta se parente vai chefiar estatal.',
+                        choices: [
+                            { lbl: 'Compromisso público de nepotismo zero', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Forte.' },
+                            { lbl: 'Blindagem ética com regra escrita', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Institucional.' },
+                            { lbl: 'Desviar para economia', stat: 'MANIPULACAO', req: 0, score: 0, risk: true, res: 'Evitação.', scandal: 4 },
+                        ],
+                    },
+                    {
+                        label: 'FECHAMENTO',
+                        prompt: 'Mensagem sobre ética e família na política.',
+                        choices: [
+                            { lbl: 'Nepotismo zero com regra clara', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Claro.' },
+                            { lbl: 'Família apoia, não manda', stat: 'CARISMA', req: 2, score: 2, risk: false, res: 'Emotivo.' },
+                            { lbl: 'Política é negócio de família', stat: 'MANIPULACAO', req: 0, score: -3, risk: true, res: 'Grave.', scandal: 10 },
+                        ],
+                    },
+                ],
+            },
+        ],
     },
     ...EXTRA_DEBATE_THEMES,
 };
 
 /** Enriquece tema base com contexto do evento de campanha. */
-export function resolveDebateTheme(event) {
+export function resolveDebateTheme(event, day = null) {
     const themeId = event.debate?.themeId ?? 'health_default';
-    const base = getDebateTheme(themeId, event.id);
+    const seed = day != null ? `${event.id}:${day}` : event.id;
+    const base = getDebateTheme(themeId, seed);
     const scenario = event.text?.trim();
     if (!scenario) return { ...base };
 

@@ -101,6 +101,37 @@ export const EXTRA_DEBATE_THEMES = {
                 ],
             },
         ],
+        variantSets: [
+            R([
+                {
+                    label: 'ABERTURA',
+                    prompt: 'Corretor na plateia pergunta: quem paga o aluguel social que você prometeu?',
+                    choices: [
+                        { lbl: 'Detalhar fonte e teto de reajuste', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Planilha na mesa.' },
+                        { lbl: 'Admitir que precisa de lei e prazo', stat: 'HONESTIDADE', req: 0, score: 1, risk: false, res: 'Adulto na sala.' },
+                        { lbl: 'Dizer que aluguel é escolha pessoal', stat: 'AMBICAO', req: 0, score: -2, risk: true, res: 'Tom frio.', scandal: 7 },
+                    ],
+                },
+                {
+                    label: 'RÉPLICA',
+                    prompt: 'Rival projeta fila de 40 mil famílias na casa popular.',
+                    choices: [
+                        { lbl: 'Mostrar cronograma por região', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Técnico.' },
+                        { lbl: 'Assumir fila e priorizar vulneráveis', stat: 'HONESTIDADE', req: 0, score: 2, risk: false, res: 'Humano.' },
+                        { lbl: 'Dizer que fila é fake', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Dado oficial desmentiu.', scandal: 8 },
+                    ],
+                },
+                {
+                    label: 'FECHAMENTO',
+                    prompt: 'Frase para inquilino com contrato vencendo amanhã.',
+                    choices: [
+                        { lbl: 'Mediação rápida + auxílio transição', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Concreto.' },
+                        { lbl: 'Regulação de reajuste abusivo', stat: 'INTELIGENCIA', req: 0, score: 2, risk: false, res: 'Objetivo.' },
+                        { lbl: 'Mudar para casa dos pais', stat: 'CARISMA', req: 0, score: -1, risk: true, res: 'Desconectado.', scandal: 5 },
+                    ],
+                },
+            ]),
+        ],
     },
 
     dengue_water: {
@@ -134,6 +165,37 @@ export const EXTRA_DEBATE_THEMES = {
                     { lbl: 'Dizer que mosquito obedece político', stat: 'CARISMA', req: 0, score: -2, risk: true, res: 'Ciência chorou.', scandal: 7 },
                 ],
             },
+        ],
+        variantSets: [
+            R([
+                {
+                    label: 'ABERTURA',
+                    prompt: 'Gráfico de casos sobe durante sua fala. Secretário cruza os braços.',
+                    choices: [
+                        { lbl: 'Plano de 90 dias: visita + drenagem + leito', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Completo.' },
+                        { lbl: 'Reconhecer surto e priorizar bairros críticos', stat: 'HONESTIDADE', req: 0, score: 1, risk: false, res: 'Responsável.' },
+                        { lbl: 'Distribuir panfleto com logo', stat: 'MANIPULACAO', req: 0, score: -1, risk: true, res: 'Superficial.', scandal: 4 },
+                    ],
+                },
+                {
+                    label: 'RÉPLICA',
+                    prompt: 'Rival mostra bueiro entupido em frente ao seu comício.',
+                    choices: [
+                        { lbl: 'Mutirão em 48h com prefeitura', stat: 'INTELIGENCIA', req: 2, score: 3, risk: false, res: 'Ação visível.' },
+                        { lbl: 'Assumir e convocar voluntários', stat: 'HONESTIDADE', req: 0, score: 2, risk: false, res: 'Humildade.' },
+                        { lbl: 'Culpar chuva atípica eterna', stat: 'MANIPULACAO', req: 0, score: 0, risk: true, res: 'Fraco.', scandal: 3 },
+                    ],
+                },
+                {
+                    label: 'FECHAMENTO',
+                    prompt: 'Mensagem para bairro que perdeu três vizinhos no mês.',
+                    choices: [
+                        { lbl: 'Meta de redução com indicador aberto', stat: 'INTELIGENCIA', req: 0, score: 2, risk: false, res: 'Sério.' },
+                        { lbl: 'Ampliar UPA e equipe móvel', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Compromisso.' },
+                        { lbl: 'Mosquito tem agenda política', stat: 'CARISMA', req: 0, score: -2, risk: true, res: 'Absurdo.', scandal: 7 },
+                    ],
+                },
+            ]),
         ],
     },
 
@@ -237,6 +299,37 @@ export const EXTRA_DEBATE_THEMES = {
                 ],
             },
         ],
+        variantSets: [
+            R([
+                {
+                    label: 'ABERTURA',
+                    prompt: 'Você está 8 pontos atrás. Confia no instituto tradicional?',
+                    choices: [
+                        { lbl: 'Respeitar método e focar indeciso', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Maduro.' },
+                        { lbl: 'Admitir rejeição e plano de reversão', stat: 'HONESTIDADE', req: 0, score: 1, risk: false, res: 'Transparente.' },
+                        { lbl: 'Pedir para apagar pesquisa', stat: 'AMBICAO', req: 0, score: -2, risk: true, res: 'Antidemocrático.', scandal: 8 },
+                    ],
+                },
+                {
+                    label: 'RÉPLICA',
+                    prompt: 'Rival mostra gráfico de tendência sua caindo 3 semanas seguidas.',
+                    choices: [
+                        { lbl: 'Explicar margem de erro e amostra', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Aula rápida.' },
+                        { lbl: 'Focar proposta, não número', stat: 'HONESTIDADE', req: 0, score: 2, risk: false, res: 'Evitou armadilha.' },
+                        { lbl: 'Comprar enquete favorável na hora', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Óbvio.', scandal: 8, fund: -2 },
+                    ],
+                },
+                {
+                    label: 'FECHAMENTO',
+                    prompt: 'Mensagem para eleitor que só acredita em print.',
+                    choices: [
+                        { lbl: 'Canal oficial com dados abertos', stat: 'INTELIGENCIA', req: 0, score: 2, risk: false, res: 'Institucional.' },
+                        { lbl: 'Explicar margem em 20 segundos', stat: 'CARISMA', req: 2, score: 3, risk: false, res: 'Didático.' },
+                        { lbl: 'Número é opinião', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Desinformação.', scandal: 7 },
+                    ],
+                },
+            ]),
+        ],
     },
 
     emenda_secret: {
@@ -305,6 +398,37 @@ export const EXTRA_DEBATE_THEMES = {
                 ],
             },
         ],
+        variantSets: [
+            R([
+                {
+                    label: 'ABERTURA',
+                    prompt: 'Sirene de escola ao fundo. Professor em greve pergunta sobre reajuste.',
+                    choices: [
+                        { lbl: 'Mesa com sindicato e calendário de reajuste', stat: 'HONESTIDADE', req: 2, score: 2, risk: false, res: 'Diálogo.' },
+                        { lbl: 'Mostrar impacto fiscal com alternativa', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Equilibrado.' },
+                        { lbl: 'Substituir por terceirizados', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Grevistas indignados.', scandal: 8 },
+                    ],
+                },
+                {
+                    label: 'RÉPLICA',
+                    prompt: 'Rival exibe seu voto contra reajuste de servidor em 2019.',
+                    choices: [
+                        { lbl: 'Contextualizar crise e proposta atual', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Fatos.' },
+                        { lbl: 'Assumir erro e nova postura', stat: 'HONESTIDADE', req: 0, score: 2, risk: false, res: 'Maturidade.' },
+                        { lbl: 'Negar que votou', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Ata gravada.', scandal: 9 },
+                    ],
+                },
+                {
+                    label: 'FECHAMENTO',
+                    prompt: 'Mensagem para servidor que perdeu 30% do salário na greve.',
+                    choices: [
+                        { lbl: 'Acordo rápido + serviços essenciais', stat: 'INTELIGENCIA', req: 0, score: 2, risk: false, res: 'Pragmático.' },
+                        { lbl: 'Plano de carreira e valorização', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Ouviram.' },
+                        { lbl: 'Greve é chantagem', stat: 'AMBICAO', req: 0, score: -3, risk: true, res: 'Desastre.', scandal: 10 },
+                    ],
+                },
+            ]),
+        ],
     },
 
     ai_governance: {
@@ -338,6 +462,37 @@ export const EXTRA_DEBATE_THEMES = {
                     { lbl: 'Substituir jornalista por avatar', stat: 'CARISMA', req: 0, score: -1, risk: true, res: 'Imprensa revoltada.', scandal: 5 },
                 ],
             },
+        ],
+        variantSets: [
+            R([
+                {
+                    label: 'ABERTURA',
+                    prompt: 'Especialista pergunta se IA pode decidir quem recebe benefício.',
+                    choices: [
+                        { lbl: 'IA só apoia, humano decide', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Equilibrado.' },
+                        { lbl: 'Proibir IA em decisão sensível', stat: 'HONESTIDADE', req: 0, score: 1, risk: false, res: 'Cauteloso.' },
+                        { lbl: 'Deixar algoritmo escolher tudo', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Caos.', scandal: 7 },
+                    ],
+                },
+                {
+                    label: 'RÉPLICA',
+                    prompt: 'Deepfake seu promete renúncia se perder por 1 ponto.',
+                    choices: [
+                        { lbl: 'Solicitar perícia digital ao vivo', stat: 'INTELIGENCIA', req: 3, score: 3, risk: false, res: 'Desmentida.' },
+                        { lbl: 'Explicar como IA clona voz', stat: 'INTELIGENCIA', req: 2, score: 2, risk: false, res: 'Educativo.' },
+                        { lbl: 'Rir e dizer "parece comigo"', stat: 'CARISMA', req: 0, score: -1, risk: true, res: 'Metade acreditou.', scandal: 5 },
+                    ],
+                },
+                {
+                    label: 'FECHAMENTO',
+                    prompt: 'Compromisso sobre tecnologia até a eleição.',
+                    choices: [
+                        { lbl: 'Marco legal de IA com prazo', stat: 'INTELIGENCIA', req: 0, score: 2, risk: false, res: 'Sério.' },
+                        { lbl: 'Educação digital gratuita', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Propositivo.' },
+                        { lbl: 'Bot oficial decide debates', stat: 'MANIPULACAO', req: 0, score: -2, risk: true, res: 'Piada involuntária.', scandal: 6 },
+                    ],
+                },
+            ]),
         ],
     },
 
@@ -508,6 +663,37 @@ export const EXTRA_DEBATE_THEMES = {
                     { lbl: 'Latir imitando capivara', stat: 'CARISMA', req: 0, score: -3, risk: true, res: 'Trending negativo.', scandal: 8 },
                 ],
             },
+        ],
+        variantSets: [
+            R([
+                {
+                    label: 'ABERTURA',
+                    prompt: 'Jornalista: "Inflação subiu. Por que estamos falando de capivara?"',
+                    choices: [
+                        { lbl: 'Redirecionar para custo de vida com humor leve', stat: 'CARISMA', req: 2, score: 2, risk: false, res: 'Timing ok.' },
+                        { lbl: 'Ignorar meme e falar de inflação', stat: 'INTELIGENCIA', req: 0, score: 2, risk: false, res: 'Sóbrio.' },
+                        { lbl: 'Capivara como plano econômico', stat: 'AMBICAO', req: 0, score: -2, risk: true, res: 'Meme negativo.', scandal: 7 },
+                    ],
+                },
+                {
+                    label: 'RÉPLICA',
+                    prompt: 'Rival entra de fantasia de capivara. Hashtag explode.',
+                    choices: [
+                        { lbl: 'Rir e retomar proposta econômica', stat: 'CARISMA', req: 2, score: 3, risk: false, res: 'Controle.' },
+                        { lbl: 'Pedir seriedade ao moderador', stat: 'HONESTIDADE', req: 0, score: 1, risk: false, res: 'Chato.' },
+                        { lbl: 'Sair do palco', stat: 'AMBICAO', req: 0, score: -2, risk: true, res: 'Imagem fraca.', scandal: 5 },
+                    ],
+                },
+                {
+                    label: 'FECHAMENTO',
+                    prompt: 'Última frase sem virar trend negativo.',
+                    choices: [
+                        { lbl: 'Proposta concreta em 20 segundos', stat: 'INTELIGENCIA', req: 0, score: 2, risk: false, res: 'Direto.' },
+                        { lbl: 'Agradecer e pedir voto com respeito', stat: 'HONESTIDADE', req: 2, score: 3, risk: false, res: 'Digno.' },
+                        { lbl: 'Morder cenoura simbólica', stat: 'CARISMA', req: 0, score: -3, risk: true, res: 'Viral errado.', scandal: 8 },
+                    ],
+                },
+            ]),
         ],
     },
 };

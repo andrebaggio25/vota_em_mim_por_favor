@@ -49,7 +49,27 @@ function escapeHtml(text) {
         .replace(/>/g, '&gt;');
 }
 
-/** Preview de debate: mesmos efeitos visíveis das opções comuns. */
+function debateScoreRange(choice) {
+    const base = choice?.score ?? 1;
+    const req = choice?.req ?? 0;
+    let min = base;
+    let max = base + (req > 0 ? 2 : 1);
+    if (choice?.risk) {
+        min = Math.min(min, base - 2);
+    }
+    return `~${min}–${max} pts`;
+}
+
+/** Preview de debate: stat exigido, faixa de placar e efeitos de campanha. */
 export function formatDebateChoicePreview(choice) {
-    return formatOptionPreview(choice);
+    if (!choice) return '';
+    const parts = [];
+    if (choice.stat) {
+        const req = choice.req ?? 0;
+        parts.push(req > 0 ? `${choice.stat} ≥${req}` : `${choice.stat} livre`);
+    }
+    parts.push(debateScoreRange(choice));
+    const effects = formatOptionPreview(choice);
+    if (effects) parts.push(effects);
+    return parts.join(' · ');
 }

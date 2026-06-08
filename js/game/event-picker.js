@@ -73,7 +73,7 @@ function rankEvent(event, day, diffMods, recentLabels = null, seenThemes = null,
     if ((event.tags ?? []).some((t) => RARE_TAGS.has(t))) score += 0.5;
     if (scandal >= 80 && (event.tags ?? []).includes('recovery')) score += 2.5;
     if (recentLabels && eventMatchesRecentPattern(event, recentLabels)) score -= 1.5;
-    if (seenThemes && event.debate?.themeId && seenThemes.has(event.debate.themeId)) score -= 2.5;
+    if (seenThemes && event.debate?.themeId && seenThemes.has(event.debate.themeId)) score -= 8;
     return score;
 }
 

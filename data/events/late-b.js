@@ -9,13 +9,13 @@ export const LATE_B_EVENTS = [
             { lbl: 'CULPAR CICLO LUNAR', votes: -4, res: 'Astrônomos indignados.', opponentGain: { op_media: 2 } },
         ], { phase: ['late'], minDay: 21, tags: ['promise'], npc: 'journalist', difficulty: 'hard' }),
 
-    ev('lb_auditoria_caixa', 'AUDITORIA RELÂMPAGO',
-        'Tribunal de Contas pede explicação sobre três gastos rotulados como "miscelânea estratégica".',
+    ev('lb_auditoria_caixa', 'AUDITORIA NA MISCELÂNEA ESTRATÉGICA',
+        'O Tribunal de Contas pede explicação sobre três gastos rotulados como "miscelânea estratégica". Um deles tem nota fiscal de buffet, outro de impulsionamento e o terceiro só diz "não perguntar". A Dataholle monta infográfico com lupa e pastel.',
         [
-            { lbl: 'ENTREGAR PLANILHAS', votes: -2, res: 'Transparência dolorosa.', scandal: -6, fund: -2, requiresFundGte: 2, hidden: true },
-            { lbl: 'AGENDAR AUDIÊNCIA PÚBLICA', votes: -1, res: 'Ganhou tempo com seriedade.', scandal: -2 },
+            { lbl: 'ENTREGAR PLANILHAS SEM MAQUIAGEM', votes: -2, res: 'A transparência dói, mas reduz o cheiro de arquivo escondido.', scandal: -6, fund: -2, requiresFundGte: 2, hidden: true },
+            { lbl: 'MARCAR AUDIÊNCIA COM CONTADOR', votes: -1, res: 'Você ganha tempo com seriedade e água em copo de plástico.', scandal: -2 },
             { lbl: 'DIZER QUE É PERSEGUIÇÃO (MAN > 3)', req: { s: 'MANIPULACAO', v: 3 }, votes: 1, res: 'Base acreditou. Auditores não.', scandal: 8 },
-            { lbl: 'CONTRATAR AUDITOR PARALELO', votes: -3, res: 'Dois relatórios, zero clareza.', fund: -3, opponentGain: { op_establishment: 2 }, requiresFundGte: 3, hidden: true },
+            { lbl: 'CONTRATAR AUDITOR DE CONFIANÇA', votes: -3, res: 'Dois relatórios entram em campo; a clareza sai contundida.', fund: -3, opponentGain: { op_establishment: 2 }, requiresFundGte: 3, hidden: true },
         ], { phase: ['late'], minDay: 21, tags: ['scandal'], npc: 'journalist' }),
 
     ev('lb_factcheck_viral', 'FACT-CHECK EM TEMPO REAL',
@@ -34,12 +34,12 @@ export const LATE_B_EVENTS = [
             { lbl: 'ASSUMIR PERDA', votes: -4, res: 'Dignidade intacta, mapa quebrado.', opponentGain: { op_establishment: 3 } },
         ], { phase: ['late'], minDay: 21, tags: ['rival'], npc: 'rival', vsRival: true }),
 
-    ev('lb_pesquisa_colapso', 'PESQUISA MOSTRA COLAPSO',
-        'Dataholle publica queda de 8 pontos em 72 horas. Comitê discute se os números são reais ou sabotagem.',
+    ev('lb_pesquisa_colapso', 'DATAHOLLE DESENHA A QUEDA',
+        'A Dataholle publica queda de 8 pontos em 72 horas, com gráfico descendo mais rápido que elevador de prédio público. O comitê discute se os números são reais, sabotagem ou castigo estatístico. Ninguém quer ligar para o coordenador regional.',
         [
-            { lbl: 'QUESTIONAR METODOLOGIA (MAN > 2)', req: { s: 'MANIPULACAO', v: 2 }, votes: 0, res: 'Suspeita sem prova.', scandal: 5 },
-            { lbl: 'MUDAR ESTRATÉGIA TOTAL', votes: 1, res: 'Caos organizado.', fund: -2 },
-            { lbl: 'ENTRAR EM PÂNICO PÚBLICO', votes: -6, res: 'Base também entrou.', opponentGain: { op_populist: 3, op_media: 2 } },
+            { lbl: 'QUESTIONAR A AMOSTRA (MAN > 2)', req: { s: 'MANIPULACAO', v: 2 }, votes: 0, res: 'A suspeita vem sem prova, mas com bom enquadramento.', scandal: 5 },
+            { lbl: 'VIRAR A ESTRATÉGIA DO AVESSO', votes: 1, res: 'O caos fica organizado em abas coloridas.', fund: -2 },
+            { lbl: 'PANICAR DIANTE DAS CÂMERAS', votes: -6, res: 'A base entra junto, só que com menos media training.', opponentGain: { op_populist: 3, op_media: 2 } },
         ], { phase: ['late'], minDay: 23, tags: ['campaign'], npc: 'crowd' }),
 
     ev('lb_vazamento_whatsapp_2', 'VAZAMENTO — CAPÍTULO FINAL',
@@ -50,8 +50,8 @@ export const LATE_B_EVENTS = [
             { lbl: 'SILÊNCIO TOTAL', votes: -5, res: 'Hashtag #AmostraEstatística trendou.', opponentGain: { op_media: 3 } },
         ], { phase: ['late'], minDay: 21, tags: ['scandal'], npc: 'journalist' }),
 
-    ev('lb_debate_sem_microfone', 'DEBATE — SEU MICROFONE MORTO',
-        'No debate decisivo seu microfone falha por 12 minutos. Rival responde sozinho sobre economia, saúde e futebol.',
+    ev('lb_debate_sem_microfone', 'DEBATE COM MICROFONE MORTO',
+        'No debate decisivo, seu microfone falha por 12 minutos enquanto a câmera insiste no seu sorriso imóvel. O rival responde sozinho sobre economia, saúde e futebol, como se tivesse alugado o palco. A produção promete "apurar o cabo".',
         [],
         { phase: ['late'], minDay: 24, tags: ['debate'], npc: 'rival', vsRival: true, debate: { themeId: 'nacional_economy' } }),
 
@@ -71,12 +71,12 @@ export const LATE_B_EVENTS = [
             { lbl: 'CANCELAR COMÍCIO', votes: -4, res: 'Rival apareceu em estúdio seco.', opponentGain: { op_populist: 2 } },
         ], { phase: ['late'], minDay: 21, tags: ['campaign'], npc: 'crowd' }),
 
-    ev('lb_cpi_whatsapp', 'CPI DO WHATSAPP',
-        'Comissão convoca você para explicar grupo "ESTRATÉGIA SERÍSSIMA 2.0". Transmissão em quatro telas.',
+    ev('lb_cpi_whatsapp', 'CPI DO GRUPO ESTRATÉGIA SERÍSSIMA',
+        'A comissão convoca você para explicar o grupo "ESTRATÉGIA SERÍSSIMA 2.0", onde figurinhas aparecem entre decisões fiscais. A transmissão abre em quatro telas: relator, print, sua cadeira e um emoji ampliado. Ninguém sabe quem salvou o backup.',
         [
-            { lbl: 'COMPARECER COM ADVOGADOS', votes: -3, res: 'Horas de silêncio estratégico.', scandal: -5 },
-            { lbl: 'NÃO COMPARECER', votes: -6, res: 'Manchete: "FUGIU DO POVO".', scandal: 15, opponentGain: { op_establishment: 3 } },
-            { lbl: 'TRANSFORMAR EM STAND-UP (CAR > 4)', req: { s: 'CARISMA', v: 4 }, votes: 3, res: 'Comissão confusa, audiência alta.' },
+            { lbl: 'CHEGAR COM ADVOGADOS E PRINTS', votes: -3, res: 'Horas de silêncio estratégico reduzem dano e aumentam sono.', scandal: -5 },
+            { lbl: 'FALTAR À SESSÃO DO GRUPO', votes: -6, res: 'A manchete "FUGIU DO POVO" cabe perfeitamente no rodapé.', scandal: 15, opponentGain: { op_establishment: 3 } },
+            { lbl: 'TRANSFORMAR DEPOIMENTO EM STAND-UP (CAR > 4)', req: { s: 'CARISMA', v: 4 }, votes: 3, res: 'A comissão fica confusa; a audiência, estranhamente fiel.' },
         ], { phase: ['late'], minDay: 23, tags: ['scandal'], npc: 'journalist' }),
 
     ev('lb_boato_imposto_sorvete', 'BOATO DO IMPOSTO DO SORVETE',
@@ -84,7 +84,7 @@ export const LATE_B_EVENTS = [
         [
             { lbl: 'JURAR AMOR AO SORVETE', votes: 3, res: 'Paz com a sobremesa.' },
             { lbl: 'EXPLICAR QUE É MONTAGEM', votes: 1, res: 'Metade ainda desconfia.' },
-            { lbl: 'IGNORAR', votes: -5, res: 'Greve de casquinha.', opponentGain: { op_populist: 3 } },
+            { lbl: 'IGNORAR A CASQUINHA EM CHAMAS', votes: -5, res: 'Greve de casquinha.', opponentGain: { op_populist: 3 } },
         ], { phase: ['late'], minDay: 21, tags: ['culture'], npc: 'crowd' }),
 
     ev('lb_ultima_pesquisa_interna', 'PESQUISA INTERNA VAZOU DE VERDADE',
@@ -124,15 +124,15 @@ export const LATE_B_EVENTS = [
         [
             { lbl: 'IR ENCONTRAR MANIFESTANTES (HON > 3)', req: { s: 'HONESTIDADE', v: 3 }, votes: 2, res: 'Diálogo raro e elogiado.' },
             { lbl: 'MANDAR EQUIPE GRAVAR MEMES', votes: -2, res: 'Tom desrespeitoso viralizou.', scandal: 8 },
-            { lbl: 'IGNORAR', votes: -4, res: 'Protesto cresceu.', opponentGain: { op_populist: 2 } },
+            { lbl: 'IGNORAR OS CARTAZES NA PRAÇA', votes: -4, res: 'Protesto cresceu.', opponentGain: { op_populist: 2 } },
         ], { phase: ['late'], minDay: 23, tags: ['culture'], npc: 'crowd' }),
 
-    ev('lb_documentario_imprensa', 'DOCUMENTÁRIO DA IMPRENSA',
-        'Série documental de cinco episódios sobre sua campanha estreia antes da eleição. Você não viu o corte final.',
+    ev('lb_documentario_imprensa', 'DOCUSSÉRIE SEM SUA APROVAÇÃO',
+        'Uma série documental de cinco episódios sobre sua campanha estreia antes da eleição, com trilha grave e depoimentos em sombra. Você não viu o corte final, mas aparece abrindo uma porta com cara de culpa. A imprensa chama de bastidor; o comitê chama de sequestro narrativo.',
         [
-            { lbl: 'ASSISTIR COM POPCORNA (CAR > 3)', req: { s: 'CARISMA', v: 3 }, votes: 2, res: 'Autoironia salvou o primeiro episódio.' },
-            { lbl: 'TENTAR INJUNCTION (AMB > 3)', req: { s: 'AMBICAO', v: 3 }, votes: -3, res: 'Censura falhou. Curiosidade triplicou.', scandal: 12 },
-            { lbl: 'NÃO COMENTAR', votes: -4, res: 'Episódio 3 destruiu a semana.', opponentGain: { op_media: 3 } },
+            { lbl: 'ASSISTIR COM PIPOCA AO VIVO (CAR > 3)', req: { s: 'CARISMA', v: 3 }, votes: 2, res: 'A autoironia salva o primeiro episódio e compra o intervalo.' },
+            { lbl: 'TENTAR BARRAR NA JUSTIÇA (AMB > 3)', req: { s: 'AMBICAO', v: 3 }, votes: -3, res: 'A censura falha, a curiosidade triplica e o trailer agradece.', scandal: 12 },
+            { lbl: 'NÃO COMENTAR A SÉRIE', votes: -4, res: 'O episódio 3 destrói a semana sem precisar de coletiva.', opponentGain: { op_media: 3 } },
         ], { phase: ['late'], minDay: 24, tags: ['media'], npc: 'journalist' }),
 
     ev('lb_divida_fundraising', 'FUNDRAISING EM CRISE',
@@ -155,16 +155,16 @@ export const LATE_B_EVENTS = [
         'Celebridade que gravou spot para você aparece em investigação policial. Jornais ligam os fatos com setas vermelhas.',
         [
             { lbl: 'CONDENAR PUBLICAMENTE', votes: 1, res: 'Distanciamento necessário.', scandal: -5 },
-            { lbl: 'DIZER QUE É PERSEGUIÇÃO (MAN > 3)', req: { s: 'MANIPULACAO', v: 3 }, votes: -2, res: 'Associação persistiu.', scandal: 12 },
-            { lbl: 'TIRAR SPOT DO AR', votes: -4, res: 'Internet preservou tudo.', opponentGain: { op_media: 3 } },
+            { lbl: 'DIZER QUE É PERSEGUIÇÃO SELETIVA (MAN > 3)', req: { s: 'MANIPULACAO', v: 3 }, votes: -2, res: 'A associação persiste com legenda e trilha policial.', scandal: 12 },
+            { lbl: 'REMOVER O SPOT ÀS PRESSAS', votes: -4, res: 'A internet preserva tudo com qualidade melhor que a campanha.', opponentGain: { op_media: 3 } },
         ], { phase: ['late'], minDay: 22, tags: ['scandal'], npc: 'journalist' }),
 
-    ev('lb_robo_likes', 'ACUSAÇÃO DE ROBÔS DE LIKES',
-        'Reportagem mostra pico suspeito de seguidores às 3h da manhã. Gráfico parece batida cardíaca de caffeína.',
+    ev('lb_robo_likes', 'ROBÔS DE LIKE ÀS 3H',
+        'Uma reportagem mostra pico suspeito de seguidores às 3h da manhã, exatamente quando humanos normais estão dormindo ou comprando coisa errada. O gráfico parece batida cardíaca de cafeína. A agência digital diz que foi "engajamento espontâneo programado".',
         [
-            { lbl: 'ABRIR AUDITORIA DIGITAL', votes: -1, res: 'Transparência parcial.', scandal: -3 },
-            { lbl: 'CULPAR AGÊNCIA TERCEIRIZADA', votes: -3, res: 'Agência entregou e-mails incriminados.', scandal: 10, opponentGain: { op_media: 2 } },
-            { lbl: 'NEGAR TUDO', votes: -5, res: 'Especialistas confirmaram bots.', opponentGain: { op_establishment: 2 } },
+            { lbl: 'ABRIR AUDITORIA DOS SEGUIDORES', votes: -1, res: 'A transparência parcial reduz a fumaça sem apagar o servidor.', scandal: -3 },
+            { lbl: 'CULPAR A AGÊNCIA TERCEIRIZADA', votes: -3, res: 'A agência devolve e-mails incriminados como quem entrega troco.', scandal: 10, opponentGain: { op_media: 2 } },
+            { lbl: 'NEGAR QUALQUER BOT', votes: -5, res: 'Especialistas confirmam automação antes do seu desmentido esfriar.', opponentGain: { op_establishment: 2 } },
         ], { phase: ['late'], minDay: 23, tags: ['media'], npc: 'journalist' }),
 
     ev('lb_ultimo_comicio_chuva', 'COMÍCIO SOB TEMPESTADE',
@@ -203,16 +203,16 @@ export const LATE_B_EVENTS = [
         'Três partidos menores retiram apoio simultaneamente. Coletiva conjunta dura sete minutos de acusações.',
         [
             { lbl: 'REFORMULAR CHAPA (MAN > 3)', req: { s: 'MANIPULACAO', v: 3 }, votes: 2, res: 'Nova aliança frágil.', scandal: 6 },
-            { lbl: 'ATACAR DESERTORES (AMB > 4)', req: { s: 'AMBICAO', v: 4 }, votes: 1, res: 'Tom vingativo.', scandal: 10, vsRival: true },
-            { lbl: 'SEGUIR SOZINHO', votes: -4, res: 'Isolamento midiático.', opponentGain: { op_establishment: 3, op_populist: 2 } },
+            { lbl: 'ATACAR DESERTORES NO PALANQUE (AMB > 4)', req: { s: 'AMBICAO', v: 4 }, votes: 1, res: 'O tom vingativo agrada a base e afasta pontes restantes.', scandal: 10, vsRival: true },
+            { lbl: 'SEGUIR COM PALANQUE SOLITÁRIO', votes: -4, res: 'O isolamento midiático vira cenário, não metáfora.', opponentGain: { op_establishment: 3, op_populist: 2 } },
         ], { phase: ['late'], minDay: 25, tags: ['rival'], npc: 'rival', vsRival: true }),
 
     ev('lb_ultimas_48h', 'AS ÚLTIMAS 48 HORAS',
         'Comitê pergunta: atacar, rezar ou postar? Relógio não para. Nem a imprensa.',
         [
-            { lbl: 'BLITZ DE ATAQUES (AMB > 4)', req: { s: 'AMBICAO', v: 4 }, votes: 2, res: 'Tudo ou nada.', scandal: 8, vsRival: true },
-            { lbl: 'MENSAGEM POSITIVA (HON > 3)', req: { s: 'HONESTIDADE', v: 3 }, votes: 2, res: 'Tom presidencial tardio.' },
-            { lbl: 'SUMIR DAS REDES', votes: -5, res: 'Rivais ocuparam cada pixel.', opponentGain: { op_establishment: 2, op_populist: 2, op_media: 2 } },
+            { lbl: 'BLITZ DE ATAQUES FINAIS (AMB > 4)', req: { s: 'AMBICAO', v: 4 }, votes: 2, res: 'O tudo ou nada deixa marcas que passam da eleição.', scandal: 8, vsRival: true },
+            { lbl: 'GRAVAR MENSAGEM POSITIVA (HON > 3)', req: { s: 'HONESTIDADE', v: 3 }, votes: 2, res: 'O tom presidencial chega tarde, mas ainda veste terno.' },
+            { lbl: 'DESAPARECER DAS REDES', votes: -5, res: 'Rivais ocupam cada pixel como se pagassem aluguel.', opponentGain: { op_establishment: 2, op_populist: 2, op_media: 2 } },
         ], { phase: ['late'], minDay: 28, tags: ['campaign'], npc: 'crowd' }),
 
     ev('lb_sobrinho_candidato', 'SOBRINHO ANUNCIA PRÉ-CANDIDATURA',

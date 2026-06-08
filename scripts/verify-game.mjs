@@ -9,6 +9,10 @@ import { buildDayQueue } from '../js/game/event-picker.js';
 import { MILESTONES, DAY_PHASES, getEventCountForDay } from '../data/schedule.js';
 import { EARLY_C_EVENTS } from '../data/events/early-c.js';
 import { EARLY_D_EVENTS } from '../data/events/early-d.js';
+import { MID_C_EVENTS } from '../data/events/mid-c.js';
+import { MID_D_EVENTS } from '../data/events/mid-d.js';
+import { LATE_C_EVENTS } from '../data/events/late-c.js';
+import { LATE_D_EVENTS } from '../data/events/late-d.js';
 import { EARLY_E_EVENTS } from '../data/events/early-e.js';
 import { getEventById, ALL_EVENTS, getEventsForPool, CAMPAIGN_EVENTS } from '../data/events/index.js';
 import { restoreElectionState, serializeElectionState } from '../js/game/election-day.js';
@@ -29,6 +33,7 @@ import { hasSelectableOption, ensurePlayableOpts } from '../js/game/option-safet
 import { isValidSave } from '../js/game/save.js';
 import { EVENT_CHAINS } from '../data/event-chains.js';
 import { DEBATE_THEMES } from '../data/debates/themes.js';
+import { DEBATES_POOL_EVENTS } from '../data/events/debates-pool.js';
 import { buildDailyHeadline } from '../data/headlines.js';
 
 let passed = 0;
@@ -121,17 +126,53 @@ for (const event of ALL_EVENTS) {
 if (deadlockEvents.length === 0) ok('Nenhum evento sem opção livre (stats mínimos, fund=0)');
 else fail('Eventos injogáveis', deadlockEvents.slice(0, 8).join(', ') + (deadlockEvents.length > 8 ? '…' : ''));
 
+function allDebateRoundSets(theme) {
+    const sets = [theme.rounds ?? []];
+    for (const v of theme.variantSets ?? []) sets.push(v.rounds ?? []);
+    return sets;
+}
+
 console.log('\n=== Deadlock debates (todas rodadas) ===');
 const deadlockRounds = [];
 for (const [themeId, theme] of Object.entries(DEBATE_THEMES)) {
-    for (const round of theme.rounds ?? []) {
-        if (!(round.choices ?? []).some((c) => canPickDebateChoice(c))) {
-            deadlockRounds.push(`${themeId}/${round.label}`);
+    allDebateRoundSets(theme).forEach((rounds, vi) => {
+        for (const round of rounds) {
+            if (!(round.choices ?? []).some((c) => canPickDebateChoice(c))) {
+                deadlockRounds.push(`${themeId}${vi ? `/v${vi}` : ''}/${round.label}`);
+            }
         }
-    }
+    });
 }
 if (deadlockRounds.length === 0) ok('Todas rodadas de debate têm escape (req:0 ou risk)');
 else fail('Debate rounds injogáveis', deadlockRounds.join(', '));
+
+console.log('\n=== Pool debate themeId cap ===');
+const poolThemeCounts = new Map();
+for (const e of DEBATES_POOL_EVENTS) {
+    const tid = e.debate?.themeId;
+    if (tid) poolThemeCounts.set(tid, (poolThemeCounts.get(tid) ?? 0) + 1);
+}
+const overCap = [...poolThemeCounts.entries()].filter(([, n]) => n > 3);
+if (overCap.length === 0) ok(`Pool debate: máx 3 por themeId (${poolThemeCounts.size} temas)`);
+else fail('themeId acima de 3 no pool', overCap.map(([t, n]) => `${t}:${n}`).join(', '));
+
+console.log('\n=== variantSets por tema ===');
+const hotThemes = ['health_default', 'security_default', 'nacional_economy', 'regional_sanitation', 'education_collapse', 'runoff_final'];
+let variantOk = 0;
+for (const tid of hotThemes) {
+    const n = (DEBATE_THEMES[tid]?.variantSets ?? []).length;
+    if (n >= 1) variantOk++;
+}
+if (variantOk === hotThemes.length) ok(`${variantOk}/${hotThemes.length} temas quentes com variantSets`);
+else fail('variantSets temas quentes', `${variantOk}/${hotThemes.length}`);
+
+console.log('\n=== Debate empate sem votos ===');
+initDebate(getEventById('dp_tv_aberta'));
+activeDebate.playerScore = 5;
+activeDebate.opponentScore = 5;
+const tieFin = finalizeDebate();
+if (tieFin.votes === 0 && tieFin.outcome === 'tie') ok('Empate técnico (diff=0) não dá votos');
+else fail('empate votos', tieFin.votes);
 
 console.log('\n=== statDelta ===');
 createCampaignState('normal');
@@ -312,8 +353,9 @@ else fail('VAR_RE', 'reset');
 
 const legacy = getEventById('entrevista_local');
 const legacyPrep = prepareEventForDisplay(legacy, ctx);
-if (legacyPrep.text === legacy.text && legacyPrep.opts.length === legacy.opts.length) {
-    ok('Evento legado inalterado sem runtime');
+const legacyExpected = formatEventText(legacy.text, ctx);
+if (legacyPrep.text === legacyExpected && legacyPrep.opts.length === legacy.opts.length) {
+    ok('Evento sem runtime interpola texto e preserva opções');
 } else fail('Legado', 'texto ou opts mudaram');
 
 const ee = getEventById('ee_whats_mae_bancada');
@@ -364,13 +406,43 @@ if (debateThemeCount >= 28) ok(`${debateThemeCount} temas de debate no catálogo
 else fail('temas debate', debateThemeCount);
 
 console.log('\n=== Corpos duplicados C/D ===');
-const ecTexts = new Map(EARLY_C_EVENTS.map((e) => [e.text, e.id]));
-let dupText = 0;
-for (const e of EARLY_D_EVENTS) {
-    if (ecTexts.has(e.text) && ecTexts.get(e.text) !== e.id) dupText++;
+function poolTextOverlap(poolC, poolD) {
+    const cTexts = new Set(poolC.map((e) => e.text?.trim()));
+    return poolD.filter((e) => cTexts.has(e.text?.trim())).length;
 }
-if (dupText <= 85) ok(`Corpos C/D overlap ${dupText} (dívida editorial conhecida)`);
-else fail('Corpos duplicados C/D', dupText);
+const cdOverlaps = [
+    ['early', poolTextOverlap(EARLY_C_EVENTS, EARLY_D_EVENTS)],
+    ['mid', poolTextOverlap(MID_C_EVENTS, MID_D_EVENTS)],
+    ['late', poolTextOverlap(LATE_C_EVENTS, LATE_D_EVENTS)],
+];
+const totalCdOverlap = cdOverlaps.reduce((n, [, v]) => n + v, 0);
+if (totalCdOverlap === 0) ok('Pool C/D: zero overlap de text entre pares');
+else fail('Corpos duplicados C/D', cdOverlaps.filter(([, v]) => v > 0).map(([k, v]) => `${k}:${v}`).join(', '));
+
+console.log('\n=== Textos duplicados campanha ===');
+const campaignTexts = new Map();
+const dupCampaignTexts = [];
+for (const e of CAMPAIGN_EVENTS) {
+    if (e.debate || e.isFallback || e.forcedDay || e.phase?.includes('election')) continue;
+    const t = e.text?.trim();
+    if (!t) continue;
+    if (campaignTexts.has(t)) dupCampaignTexts.push(`${campaignTexts.get(t)}/${e.id}`);
+    else campaignTexts.set(t, e.id);
+}
+if (dupCampaignTexts.length === 0) ok('Eventos gerais: textos narrativos únicos');
+else fail('Textos duplicados', dupCampaignTexts.slice(0, 6).join(', ') + (dupCampaignTexts.length > 6 ? '…' : ''));
+
+const dupEventLbls = [];
+for (const e of CAMPAIGN_EVENTS) {
+    const lbls = (e.opts ?? []).map((o) => o.lbl);
+    const seenLbls = new Set();
+    for (const lbl of lbls) {
+        if (seenLbls.has(lbl)) dupEventLbls.push(`${e.id}:${lbl}`);
+        else seenLbls.add(lbl);
+    }
+}
+if (dupEventLbls.length === 0) ok('Opts: lbl único por evento');
+else fail('Lbls duplicados no evento', dupEventLbls.slice(0, 6).join(', ') + (dupEventLbls.length > 6 ? '…' : ''));
 
 console.log('\n=== Election round-trip ===');
 createCampaignState('normal');

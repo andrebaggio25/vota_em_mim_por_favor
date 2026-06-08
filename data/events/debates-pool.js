@@ -13,7 +13,7 @@ export const DEBATES_POOL_EVENTS = [
         { phase: ['mid', 'late'], minDay: 12, tags: ['debate'], npc: 'opponent', vsRival: true, debate: { themeId: 'security_default', opponentId: 'op_populist' } }),
 
     ev('dp_universidade', 'DEBATE NA UNIVERSIDADE',
-        'Estudantes exigem respostas sobre economia. Cartola preparou 40 slides.',
+        'Estudantes exigem respostas sobre ensino e MEC. Cartola preparou 40 slides.',
         [],
         { phase: ['mid'], minDay: 11, tags: ['debate'], debate: { themeId: 'education_collapse', opponentId: 'op_establishment' } }),
 
@@ -28,7 +28,7 @@ export const DEBATES_POOL_EVENTS = [
         { phase: ['mid', 'late'], minDay: 14, tags: ['debate'], npc: 'opponent', debate: { themeId: 'health_default', opponentId: 'op_media' } }),
 
     ev('dp_sindicato_painel', 'PAINEL SINDICAL',
-        'Três candidatos, um microfone. Tema economia e emprego.',
+        'Três candidatos, um microfone. Servidores em greve na plateia.',
         [],
         { phase: ['mid', 'late'], minDay: 13, tags: ['debate'], vsRival: true, debate: { themeId: 'strike_public' } }),
 
@@ -48,14 +48,14 @@ export const DEBATES_POOL_EVENTS = [
         { phase: ['late'], minDay: 24, tags: ['debate'], vsRival: true, debate: { themeId: 'nacional_economy' } }),
 
     ev('dp_interior_quick', 'DEBATE RELÂMPAGO NO INTERIOR',
-        'Gerador falha, tema saúde. Rival traz lanterna e discurso pronto.',
+        'Gerador falha na UPA. Fila na porta vira cenário do debate.',
         [],
-        { phase: ['early', 'mid'], minDay: 9, tags: ['debate'], debate: { themeId: 'health_default', opponentId: 'op_populist' } }),
+        { phase: ['early', 'mid'], minDay: 9, tags: ['debate'], debate: { themeId: 'health_queue', opponentId: 'op_populist' } }),
 
     ev('dp_tiktok_split', 'DEBATE DIVIDIDO EM TIKTOK',
-        'Cada resposta vira 3 cortes. Tema economia.',
+        'Cada resposta vira 3 cortes. Áudio falso no Zap vira pergunta ao vivo.',
         [],
-        { phase: ['mid', 'late'], minDay: 16, tags: ['debate'], debate: { themeId: 'nacional_economy', opponentId: 'op_media' } }),
+        { phase: ['mid', 'late'], minDay: 16, tags: ['debate'], debate: { themeId: 'whatsapp_fake', opponentId: 'op_media' } }),
 
     ev('dp_cpi_simulada', 'CPI SIMULADA AO VIVO',
         'Não é CPI, mas parece. Perguntas sobre segurança e escândalos.',
@@ -63,14 +63,14 @@ export const DEBATES_POOL_EVENTS = [
         { phase: ['late'], minDay: 23, tags: ['debate'], difficulty: 'hard', debate: { themeId: 'security_default', opponentId: 'op_establishment' } }),
 
     ev('dp_terceira_via', 'DEBATE "TERCEIRA VIA"',
-        'Todos atacam você como se fosse frente. Tema saneamento.',
+        'Todos atacam você como se fosse frente. Gráfico de dengue sobe no telão.',
         [],
-        { phase: ['mid', 'late'], minDay: 18, tags: ['debate'], debate: { themeId: 'regional_sanitation' } }),
+        { phase: ['mid', 'late'], minDay: 18, tags: ['debate'], debate: { themeId: 'dengue_water' } }),
 
     ev('dp_final_semana', 'DEBATE DE RÉVEAON POLÍTICO',
-        'Véspera de virada de pesquisa. Tema economia, plateia cansada.',
+        'Véspera de virada de pesquisa. País discute capivara e inflação ao mesmo tempo.',
         [],
-        { phase: ['late'], minDay: 26, tags: ['debate'], debate: { themeId: 'nacional_economy' } }),
+        { phase: ['late'], minDay: 26, tags: ['debate'], debate: { themeId: 'capivara_absurdo' } }),
 
     ev('dp_podium_collapse', 'PODIUM QUASE DESABA',
         'Debate físico vira teste estrutural. Tema saúde, rival se afasta com elegância.',
@@ -123,7 +123,7 @@ export const DEBATES_POOL_EVENTS = [
         { phase: ['early', 'mid'], minDay: 9, tags: ['debate'], debate: { themeId: 'regional_sanitation', opponentId: 'op_establishment' } }),
 
     ev('dp_instagram_live', 'LIVE INSTAGRAM — MODO DEBATE',
-        'Filtro de cachorro ativo sem querer. Perguntas sobre economia.',
+        'Filtro de cachorro ativo sem querer. Enquete de stories vira "pesquisa" na tela.',
         [],
         { phase: ['mid', 'late'], minDay: 14, tags: ['debate'], debate: { themeId: 'poll_trust', opponentId: 'op_media' } }),
 
@@ -133,9 +133,9 @@ export const DEBATES_POOL_EVENTS = [
         { phase: ['mid', 'late'], minDay: 18, tags: ['debate'], difficulty: 'hard', debate: { themeId: 'housing_rent' } }),
 
     ev('dp_mulheres_painel', 'PAINEL — VOZ DAS MULHERES',
-        'Perguntas sobre segurança e representação. Tom respeitoso exigido.',
+        'Famílias de vítimas cobram política penitenciária com dados, não slogan.',
         [],
-        { phase: ['mid', 'late'], minDay: 19, tags: ['debate'], debate: { themeId: 'security_default' } }),
+        { phase: ['mid', 'late'], minDay: 19, tags: ['debate'], debate: { themeId: 'prison_policy' } }),
 
     ev('dp_idosos_forum', 'FÓRUM DA TERCEIRA IDADE',
         'Plateia pede volume alto e respostas curtas. Tema saúde e aposentadoria.',
@@ -143,9 +143,9 @@ export const DEBATES_POOL_EVENTS = [
         { phase: ['mid', 'late'], minDay: 20, tags: ['debate'], debate: { themeId: 'health_queue', opponentId: 'op_establishment' } }),
 
     ev('dp_crypto_colapso', 'DEBATE — CRIPTOMOEDA NACIONAL',
-        'Rival lança "BritoCoin". Você prometeu "PIX espiritual" semana passada.',
+        'Rival lança "BritoCoin". Planilha vazada mostra emenda em cidade fantasma.',
         [],
-        { phase: ['late'], minDay: 23, tags: ['debate'], debate: { themeId: 'tax_meme' } }),
+        { phase: ['late'], minDay: 23, tags: ['debate'], debate: { themeId: 'emenda_secret' } }),
 
     ev('dp_ambiente_oil', 'DEBATE AMBIENTAL AO VIVO',
         'Ativistas e boiadeiros na mesma fila. Tema clima e energia.',
@@ -153,9 +153,9 @@ export const DEBATES_POOL_EVENTS = [
         { phase: ['late'], minDay: 24, tags: ['debate'], debate: { themeId: 'climate_energy', opponentId: 'op_populist' } }),
 
     ev('dp_gamer_twitch', 'DEBATE NA TWITCH',
-        'Chat spamma emotes. Você responde sobre política de games e emprego.',
+        'Chat spamma emotes. Influencer do comitê entra na live sem avisar.',
         [],
-        { phase: ['mid'], minDay: 11, tags: ['debate'], debate: { themeId: 'youth_vote' } }),
+        { phase: ['mid'], minDay: 11, tags: ['debate'], debate: { themeId: 'influencer_cabinet' } }),
 
     ev('dp_corrupcao_delator', 'DELAÇÃO PREMIADA — DEBATE',
         'Ex-aliado fala ao vivo. Tom sério: CPI e corrupção.',
@@ -178,9 +178,9 @@ export const DEBATES_POOL_EVENTS = [
         { phase: ['early', 'mid'], minDay: 10, tags: ['debate'], debate: { themeId: 'education_collapse' } }),
 
     ev('dp_seguranca_favela', 'DEBATE — COMUNIDADE',
-        'Moradores cobram política de segurança com dados, não slogans.',
+        'Líder comunitário pergunta sobre laicidade e presença política em culto.',
         [],
-        { phase: ['late'], minDay: 22, tags: ['debate'], debate: { themeId: 'security_default', opponentId: 'op_populist' } }),
+        { phase: ['late'], minDay: 22, tags: ['debate'], debate: { themeId: 'church_state', opponentId: 'op_populist' } }),
 
     ev('dp_tag_team_favoritos', 'TAG TEAM DOS FAVORITOS',
         'Cartola e Brito alternam perguntas. Você tem uma réplica só.',
@@ -343,14 +343,14 @@ export const DEBATES_POOL_EVENTS = [
         { phase: ['mid', 'late'], minDay: 18, tags: ['debate'], debate: { themeId: 'capivara_absurdo' } }),
 
     ev('dp_aposentadoria_idoso', 'DEBATE COM APOSENTADOS',
-        'Fórum da terceira idade vira debate relâmpago sobre previdência.',
+        'Fórum da terceira idade vira debate relâmpago sobre obra prometida e nunca entregue.',
         [],
-        { phase: ['mid', 'late'], minDay: 21, tags: ['debate'], debate: { themeId: 'rural_connectivity', opponentId: 'op_establishment' } }),
+        { phase: ['mid', 'late'], minDay: 21, tags: ['debate'], debate: { themeId: 'obra_inaugurada', opponentId: 'op_establishment' } }),
 
     ev('dp_comic_sans_debate', 'DEBATE — PLANILHA EM COMIC SANS',
-        'Proposta oficial em Comic Sans projetada na tela. Rival ri abertamente.',
+        'Proposta oficial em Comic Sans projetada na tela. Vídeo deepfake roda no intervalo.',
         [],
-        { phase: ['mid'], minDay: 11, tags: ['debate'], debate: { themeId: 'tax_meme', opponentId: 'op_media' } }),
+        { phase: ['mid'], minDay: 11, tags: ['debate'], debate: { themeId: 'fake_news_trial', opponentId: 'op_media' } }),
 
     ev('dp_pix_espiritual', 'DEBATE PIX ESPIRITUAL',
         'Rival promete "PIX da fé". Você explica orçamento sem meme.',
@@ -363,9 +363,9 @@ export const DEBATES_POOL_EVENTS = [
         { phase: ['late'], minDay: 24, tags: ['debate'], difficulty: 'hard', debate: { themeId: 'corruption_hearing' } }),
 
     ev('dp_podcast_4h', 'PODCAST DE 4 HORAS — MODO DEBATE',
-        'Host promete encerrar em 4 horas. Tema muda três vezes no bloco.',
+        'Host promete encerrar em 4 horas. Pergunta sobre parente no comitê não sai do ar.',
         [],
-        { phase: ['mid', 'late'], minDay: 17, tags: ['debate'], debate: { themeId: 'education_collapse', opponentId: 'op_media' } }),
+        { phase: ['mid', 'late'], minDay: 17, tags: ['debate'], debate: { themeId: 'filho_politico', opponentId: 'op_media' } }),
 
     ev('dp_mae_zap_debate', 'DEBATE NO GRUPO DA FAMÍLIA',
         'Emissora projeta prints do grupo da mãe. Tema: fake news e política.',
@@ -378,19 +378,19 @@ export const DEBATES_POOL_EVENTS = [
         { phase: ['mid', 'late'], minDay: 18, tags: ['debate'], debate: { themeId: 'obra_inaugurada' } }),
 
     ev('dp_seguranca_dados', 'DEBATE — SEGURANÇA COM NÚMERO',
-        'Moradores cobram queda de homicídio com dado, não slogan.',
+        'Torcida organizada exige proposta para entorno de estádio e violência urbana.',
         [],
-        { phase: ['late'], minDay: 21, tags: ['debate'], debate: { themeId: 'security_default', opponentId: 'op_populist' } }),
+        { phase: ['late'], minDay: 21, tags: ['debate'], debate: { themeId: 'stadium_politics', opponentId: 'op_populist' } }),
 
     ev('dp_agro_feira', 'DEBATE NA FEIRA DO PRODUTOR',
-        'Cheiro de pastel e trator ao fundo. Tema exportação e crédito rural.',
+        'Cheiro de pastel e trator ao fundo. Produtor cobra sinal e escola rural online.',
         [],
-        { phase: ['mid', 'late'], minDay: 16, tags: ['debate'], debate: { themeId: 'agro_export' } }),
+        { phase: ['mid', 'late'], minDay: 16, tags: ['debate'], debate: { themeId: 'rural_connectivity' } }),
 
     ev('dp_jovem_enem', 'DEBATE PRÉ-ENEM',
         'Estudantes perguntam sobre universidade e emprego. Relógio correndo.',
         [],
-        { phase: ['early', 'mid'], minDay: 10, tags: ['debate'], debate: { themeId: 'youth_vote' } }),
+        { phase: ['early', 'mid'], minDay: 10, tags: ['debate'], debate: { themeId: 'transport_chaos' } }),
 
     ev('dp_apagao_debate', 'DEBATE À LUZ DE VELA',
         'Apagão interrompe transmissão. Gerador liga no meio da réplica.',

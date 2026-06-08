@@ -15,7 +15,7 @@ export const activeDebate = {
 };
 
 export function initDebate(event, options = {}) {
-    const theme = resolveDebateTheme(event);
+    const theme = resolveDebateTheme(event, options.campaignDay ?? null);
     const opponent = event.debate?.opponentId
         ? getOpponentById(event.debate.opponentId)
         : getOpponentForEvent(event) ?? getOpponentById('op_establishment');
@@ -25,7 +25,7 @@ export function initDebate(event, options = {}) {
     activeDebate.theme = theme;
     activeDebate.roundIndex = 0;
     activeDebate.playerScore = 0;
-    activeDebate.opponentScore = event.difficulty === 'hard' ? 1 : 0;
+    activeDebate.opponentScore = event.difficulty === 'hard' ? 2 : 0;
     activeDebate.choices = [];
     activeDebate.scale = event.debate?.scale ?? 'normal';
     activeDebate.runoffMode = options.runoffMode ?? false;
@@ -57,9 +57,11 @@ export function applyDebateChoice(choice) {
     if (choice.risk && stat < req) gain -= 2;
 
     activeDebate.playerScore += gain;
-    const opponentRoundGain = gain >= 2
-        ? Math.floor(Math.random() * 2)
-        : 1 + Math.floor(Math.random() * 2);
+    const opponentRoundGain = gain >= 3
+        ? 2
+        : gain >= 2
+            ? Math.floor(Math.random() * 2)
+            : 1 + Math.floor(Math.random() * 2);
     activeDebate.opponentScore += opponentRoundGain;
     if (choice.risk && gain <= 0) activeDebate.opponentScore += 1;
 
@@ -129,13 +131,15 @@ export function finalizeDebate() {
     if (scale === 'milestone') {
         if (diff >= 4) votes = 6;
         else if (diff >= 2) votes = 4;
-        else if (diff >= 0) votes = 3;
+        else if (diff >= 1) votes = 3;
+        else if (diff >= 0) votes = 0;
         else if (diff >= -2) votes = -3;
         else votes = -5;
     } else {
         if (diff >= 4) votes = 5;
         else if (diff >= 2) votes = 3;
-        else if (diff >= 0) votes = 1;
+        else if (diff >= 1) votes = 1;
+        else if (diff >= 0) votes = 0;
         else if (diff >= -2) votes = -3;
         else votes = -5;
     }

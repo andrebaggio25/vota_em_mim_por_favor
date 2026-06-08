@@ -499,6 +499,7 @@ function showRunoffEvent() {
 
     if (ev.debate) {
         runDebateEvent(ev, {
+            campaignDay: 30,
             runoffMode: true,
             opponentId: runoffOpponentId ?? undefined,
             onPersist: () => saveGame(getSerializableState()),

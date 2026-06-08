@@ -17,7 +17,10 @@ export function runDebateEvent(event, handlers) {
     if (handlers.debateSnapshot?.eventId === event.id) {
         restoreDebateState(handlers.debateSnapshot, event);
     } else {
-        initDebate(event, { runoffMode: handlers.runoffMode ?? false });
+        initDebate(event, {
+            runoffMode: handlers.runoffMode ?? false,
+            campaignDay: handlers.campaignDay ?? null,
+        });
     }
 
     const op = event.debate?.opponentId
